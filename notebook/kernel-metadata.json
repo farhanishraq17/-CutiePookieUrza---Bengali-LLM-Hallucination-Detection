@@ -1,0 +1,25 @@
+{
+ "id": "farhanishraqq/bh-p2-offline",
+ "title": "bh-p2-offline",
+ "code_file": "p2_offline.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": "true",
+ "enable_gpu": "true",
+ "enable_tpu": "false",
+ "enable_internet": "false",
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "farhanishraqq/bh-corpus-round2",
+  "farhanishraqq/bh-devpack-assets",
+  "lizhecheng/qwen3-32b-awq"
+ ],
+ "competition_sources": [
+  "bengali-hallucination"
+ ],
+ "kernel_sources": [
+  "farhanishraqq/bh-r2-index",
+  "farhanishraqq/bh-p2-assets-fi"
+ ],
+ "model_sources": []
+}
