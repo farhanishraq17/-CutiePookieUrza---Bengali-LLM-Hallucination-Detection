@@ -1,4 +1,2 @@
-# large data file — exceeds GitHub 100MB limit; get it from Kaggle or rebuild
-assets/c1_corpus_round2.jsonl
 __pycache__/
 *.pyc
