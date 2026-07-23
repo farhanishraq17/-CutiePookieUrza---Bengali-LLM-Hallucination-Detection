@@ -50,6 +50,9 @@ lualatex paper && bibtex paper && lualatex paper && lualatex paper
 `acl.sty` and the ACL template files are **not** included: the paper is IEEEtran, and those were unused
 leftovers from the original template download.
 
+Every work cited in `latex/references.bib` is collected as a PDF in
+[`../Research Papers/`](../Research%20Papers/), with filenames matching the BibTeX keys.
+
 > **The PDF is authoritative.** It was compiled from the Overleaf project, which is canonical for the
 > source. The committed `latex/paper.tex` is a local copy and may lag the PDF by minor edits — the title
 > in particular differs from an earlier working version.

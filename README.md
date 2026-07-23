@@ -21,6 +21,7 @@
 | 🧪 **Training notebook** (optional; a negative result) | [`training/qlora_finetune.ipynb`](training/qlora_finetune.ipynb) |
 | 🔬 **Model journey & per-band results** | [`MODELS.md`](MODELS.md) |
 | 🐯 **TigerLLM C1 experiment track** | [`experiments/tigerllm-c1/`](experiments/tigerllm-c1/) |
+| 📚 **Cited papers** (14 PDFs) | [`Research Papers/`](Research%20Papers/) |
 | 📊 **Results, ablations, efficiency** | [`docs/RESULTS.md`](docs/RESULTS.md) |
 | 📦 **Assets & how to obtain them** | [`docs/ASSETS.md`](docs/ASSETS.md) |
 | ▶️ **How to run it** | [`docs/REPRODUCE.md`](docs/REPRODUCE.md) |
@@ -134,6 +135,7 @@ Same accuracy, moved from disqualified to comfortably legal, on 2× T4:
 README.md               this file
 MODELS.md               every model evaluated, per-band and per-voter results, the journey
 report/                 the 4-page paper (PDF) + LaTeX source + figures
+Research Papers/        every work cited in the report, as PDFs, keyed to references.bib
 presentation/           onsite slides
 notebook/
   inference.ipynb       THE submission notebook (Internet OFF)
