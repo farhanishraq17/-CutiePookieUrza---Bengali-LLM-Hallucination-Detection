@@ -24,8 +24,22 @@
 | 📦 **Assets & how to obtain them** | [`docs/ASSETS.md`](docs/ASSETS.md) |
 | ▶️ **How to run it** | [`docs/REPRODUCE.md`](docs/REPRODUCE.md) |
 
-**Links** — GitHub: <https://github.com/farhanishraq17/-CutiePookieUrza---Bengali-LLM-Hallucination-Detection>
-· Kaggle notebook: *`<add public kernel URL>`* · Kaggle datasets: *`<add public dataset URLs>`*
+### Links
+
+- **GitHub** — <https://github.com/farhanishraq17/-CutiePookieUrza---Bengali-LLM-Hallucination-Detection>
+- **Kaggle notebook** (certified run reading the required competition path) —
+  <https://www.kaggle.com/code/farhantahsinkhan/bh-p2-ftkcheck>
+- **Kaggle datasets** —
+  [`bh-corpus-round2`](https://www.kaggle.com/datasets/farhantahsinkhan/bh-corpus-round2) ·
+  [`bh-devpack-assets`](https://www.kaggle.com/datasets/farhantahsinkhan/bh-devpack-assets) ·
+  [`qwen3-32b-awq`](https://www.kaggle.com/datasets/lizhecheng/qwen3-32b-awq)
+- **Kaggle kernel (prebuilt FAISS index)** — <https://www.kaggle.com/code/farhantahsinkhan/bh-r2-index>
+
+> `bh-p2-ftkcheck` is the **Internet-ON** variant, published to certify that the pipeline reads the exact
+> competition path and reproduces the 0.913 output. It is otherwise **identical** to the submission
+> kernel — same judge, prompts, routing, retrieval and all five scheduling optimizations; the only
+> differences are that it installs from PyPI rather than the attached wheelhouse and does not set the
+> offline environment flags. The **Internet-OFF** kernel in [`notebook/`](notebook/) is the deliverable.
 
 ---
 
@@ -154,10 +168,18 @@ submission; the helper code is byte-identical and the only semantic change is an
 
 ### Validation status (honest)
 
-The offline-install path and the competition-path read were **each** validated in real Kaggle runs, but a
-single run combining both has **not** been executed end to end. The two are independent — the path read
-happens after the install — so the combination is low-risk, but we would rather state this than imply a
-test we did not run. Details in [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
+Two real Kaggle runs certify this pipeline, each covering one half of it:
+
+- **Competition-path read** — [`bh-p2-ftkcheck`](https://www.kaggle.com/code/farhantahsinkhan/bh-p2-ftkcheck)
+  (public) reads the exact required path, judges 2,516 rows and lands within 23 rows of the 0.913
+  reference. Internet ON, PyPI installs.
+- **Offline install** — a full Internet-OFF run with the attached wheelhouse, BGE-M3, weights and
+  prebuilt index completed successfully (index load 0.2 min, **7.84 h projected /5k**, wrote
+  `submission.csv`).
+
+A single run combining **both** has **not** been executed end to end. The two are independent — the path
+read happens after the install — so the combination is low-risk, but we would rather state this than
+imply a test we did not run. Details in [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
 
 ---
 

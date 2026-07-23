@@ -18,21 +18,25 @@ hardcoded — and makes **no assumption about row count, row order or id values*
 
 ## Full procedure
 
-### Step 1 — upload the two committed assets as Kaggle Datasets
+### Step 1 — the data assets are already public
 
-- `assets/c1_corpus_round2.jsonl` → a dataset providing `c1_corpus_round2.jsonl`
-- `assets/bagdhara_index.json` → a dataset providing `bagdhara_index.json`
+Nothing to upload. Attach these directly:
 
-### Step 2 — build the two derived assets, once
+- [`farhantahsinkhan/bh-corpus-round2`](https://www.kaggle.com/datasets/farhantahsinkhan/bh-corpus-round2) — the 432,142-passage corpus
+- [`farhantahsinkhan/bh-devpack-assets`](https://www.kaggle.com/datasets/farhantahsinkhan/bh-devpack-assets) — the idiom LUT
+- [`lizhecheng/qwen3-32b-awq`](https://www.kaggle.com/datasets/lizhecheng/qwen3-32b-awq) — the judge weights
 
-Both are **one-time** builds. Run them as separate kernels, then attach their outputs.
+The copies in [`assets/`](../assets/) are byte-identical to the Kaggle datasets; they are committed for
+provenance, not because you need to re-upload them.
 
-| Script | Accelerator | Internet | Time | Output |
+### Step 2 — the derived assets
+
+| Asset | Kaggle ref | Rebuild with | Accelerator | Time |
 |---|---|---|---|---|
-| [`asset_builders/build_offline_wheels_and_bge.py`](../asset_builders/build_offline_wheels_and_bge.py) | CPU | **ON** | ~30 min | `wheels/` + `bge-m3/` |
-| [`asset_builders/build_faiss_index.py`](../asset_builders/build_faiss_index.py) | **GPU T4×2** | ON | ~50 min | `r2.index` + manifest |
+| prebuilt FAISS index | [`bh-r2-index`](https://www.kaggle.com/code/farhantahsinkhan/bh-r2-index) ✅ public | [`build_faiss_index.py`](../asset_builders/build_faiss_index.py) | GPU T4×2 | ~50 min |
+| offline wheels + BGE-M3 | `bh-p2-assets-fi` ⚠️ not public | [`build_offline_wheels_and_bge.py`](../asset_builders/build_offline_wheels_and_bge.py) | CPU | ~30 min |
 
-Internet is ON for *these builders only*. The inference kernel itself never touches the network.
+Both are **one-time** builds; the builders need Internet ON, the inference kernel never does.
 
 ### Step 3 — create and configure the inference kernel
 
@@ -114,14 +118,33 @@ output (2,516/2,516 rows).
 
 ## Validation status (honest)
 
-Each part of this offline kernel was validated in a real Kaggle run:
+Each half of this kernel was validated in a real Kaggle run:
 
 - **Offline install + attached wheels + BGE-M3 + attached weights + prebuilt index load** — a full
   Internet-OFF run completed successfully (index load 0.2 min, **7.84 h projected /5k**, wrote
   `submission.csv`).
-- **Reading the hardcoded competition path** — a run reading exactly that path judged 2,516 rows and
-  produced output within 23 rows of the 0.913 reference.
+- **Reading the hardcoded competition path** —
+  [`bh-p2-ftkcheck`](https://www.kaggle.com/code/farhantahsinkhan/bh-p2-ftkcheck), public, reads exactly
+  that path, judges 2,516 rows and produces output within 23 rows of the 0.913 reference.
 - A single run combining **both** (offline install *and* the competition path) has **not** been executed
   end to end. The two are independent — the path read happens after the install — so the combination is
   low-risk, but we would rather state this than imply a test we did not run. One final Internet-OFF dry
   run before evaluation is the recommended last check.
+
+### The two kernels, and why there are two
+
+| | `p2_offline.py` (this repo) | [`bh-p2-ftkcheck`](https://www.kaggle.com/code/farhantahsinkhan/bh-p2-ftkcheck) |
+|---|---|---|
+| Internet | **OFF** | ON |
+| pip source | attached wheelhouse (`--no-index --find-links`) | live PyPI |
+| `HF_HUB_OFFLINE` / `TRANSFORMERS_OFFLINE` | set | not set |
+| Judge, prompts, routing, retrieval | — | **identical** |
+| All five scheduling optimizations | — | **identical** |
+| Purpose | **the submission** | certify the competition-path read |
+
+The two differ **only** in how packages arrive. `bh-p2-ftkcheck` exists because validating the path fix
+did not require the wheelhouse, and running it online removed a variable from that test. Everything that
+determines the *predictions* is the same file.
+
+**The offline kernel is the deliverable**: a code-competition run with Internet disabled would fail every
+pip install in the online variant and write no `submission.csv`.

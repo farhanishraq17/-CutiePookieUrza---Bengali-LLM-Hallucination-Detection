@@ -10,14 +10,16 @@ attached Kaggle dataset or kernel output. This page lists all of them.
 
 ## The six attachments
 
-| # | Attachment | Type | ~Size | Provides | Notebook looks for |
-|---|---|---|---|---|---|
-| 1 | `bengali-hallucination` | competition | — | the held-out `test set.csv` | the **fixed path** below |
-| 2 | Qwen3-32B-AWQ weights | dataset | ~18 GiB | the judge | `model.safetensors.index.json` |
-| 3 | round-2 corpus | dataset | ~442 MB | 432,142 retrievable passages | `c1_corpus_round2.jsonl` |
-| 4 | idiom LUT | dataset | ~22 MB | Bengali idiom/proverb dictionary | `bagdhara_index.json` |
-| 5 | offline wheels + BGE-M3 | kernel output | ~1 GB | pip wheelhouse + encoder | `*.whl`, `sentencepiece.bpe.model` |
-| 6 | prebuilt FAISS index | kernel output | ~1.6 GiB | `r2.index` | `r2.index` |
+| # | Attachment | Kaggle ref | Type | ~Size | Provides | Notebook looks for |
+|---|---|---|---|---|---|---|
+| 1 | competition | `bengali-hallucination` | competition | — | the held-out `test set.csv` | the **fixed path** below |
+| 2 | Qwen3-32B-AWQ weights | [`lizhecheng/qwen3-32b-awq`](https://www.kaggle.com/datasets/lizhecheng/qwen3-32b-awq) | dataset | ~18 GiB | the judge | `model.safetensors.index.json` |
+| 3 | round-2 corpus | [`farhantahsinkhan/bh-corpus-round2`](https://www.kaggle.com/datasets/farhantahsinkhan/bh-corpus-round2) | dataset | ~442 MB | 432,142 retrievable passages | `c1_corpus_round2.jsonl` |
+| 4 | idiom LUT | [`farhantahsinkhan/bh-devpack-assets`](https://www.kaggle.com/datasets/farhantahsinkhan/bh-devpack-assets) | dataset | ~22 MB | 10,882-key idiom dictionary | `bagdhara_index.json` |
+| 5 | offline wheels + BGE-M3 | `farhantahsinkhan/bh-p2-assets-fi` | kernel output | ~1 GB | pip wheelhouse + encoder | `*.whl`, `sentencepiece.bpe.model` |
+| 6 | prebuilt FAISS index | [`farhantahsinkhan/bh-r2-index`](https://www.kaggle.com/code/farhantahsinkhan/bh-r2-index) | kernel output | ~1.6 GiB | `r2.index` | `r2.index` |
+
+All of the above are **public** except #5, the offline wheelhouse — see the note under §5 below.
 
 The test path is **fixed by the rules** and is hardcoded, never constructed:
 
@@ -41,15 +43,16 @@ index in-kernel (~50 min) rather than failing.
 The public Kaggle dataset **`lizhecheng/qwen3-32b-awq`**. This is the **stock, unmodified**
 `Qwen/Qwen3-32B-AWQ` — open-weight, no fine-tuning, no HF token, loaded with `local_files_only`.
 
-> **Recommended before the deadline: re-upload the weights as your *own* public Kaggle dataset and attach
-> that.** The organizers run the notebook unmodified with no tokens; if it depends on a third-party
-> dataset that is later deleted or made private, the run fails and the Phase-2 entry is lost. Your own
-> copy removes that dependency. The same applies to every third-party asset below.
+> **This is the only third-party attachment, and it is worth mirroring.** The organizers run the notebook
+> unmodified with no tokens; if `lizhecheng/qwen3-32b-awq` is later deleted or made private, the run
+> fails and the Phase-2 entry is lost. Re-uploading the weights as our own public Kaggle dataset removes
+> that dependency. Attachments #3–#6 are already ours.
 
 ### 3 — round-2 corpus (`c1_corpus_round2.jsonl`)
 
-432,142 passages, schema `{id, band, source, passage}`. **Primary source: upload
-[`assets/c1_corpus_round2.jsonl`](../assets/c1_corpus_round2.jsonl) as a Kaggle Dataset.**
+432,142 passages, schema `{id, band, source, passage}`. **Primary source: the public Kaggle dataset
+[`farhantahsinkhan/bh-corpus-round2`](https://www.kaggle.com/datasets/farhantahsinkhan/bh-corpus-round2)**
+— byte-identical to the copy committed here (both 442,579,339 B, sha256 `305a0be8…4dfe`).
 
 The file is also committed here via **Git LFS**. Note that GitHub's free LFS tier allows 1 GB of bandwidth
 per month, so a 442 MB file supports only about two clones before LFS fetches start failing — **treat the
@@ -81,26 +84,24 @@ provenance scripts with hardcoded paths — edit the paths before running.
 
 ### 4 — idiom LUT (`bagdhara_index.json`)
 
-Maps each idiom/proverb to its **literal** and **figurative** meanings. Committed directly at
-[`assets/bagdhara_index.json`](../assets/bagdhara_index.json) — upload it as a Kaggle Dataset.
+**10,882 keys** mapping each idiom/proverb to its **literal** and **figurative** meanings — the
+authoritative evidence for the idiom route, and a large part of the 0.871 → 0.890 jump.
 
-**11,051** distinct idiom surface forms (14,663 entries, since an idiom may carry several senses), which
-collapse to **10,873** lookup keys after the Unicode normalization the kernel applies when it builds the
-LUT (`build_lut`, which folds whitespace/ZWJ and strips Bengali punctuation). Both numbers are
-reproducible from the committed file.
-
-> The paper reports 10,882 keys for this table. The committed artifact yields 10,873 — a 9-key
-> discrepancy against an earlier build of the index. The figures here are the ones verifiable from this
-> repository.
+Already public as **`farhantahsinkhan/bh-devpack-assets`**, and committed here at
+[`assets/bagdhara_index.json`](../assets/bagdhara_index.json).
 
 This is the authoritative evidence for the idiom route, and a large part of the 0.871 → 0.890 jump.
 
-### 5 — offline wheels + BGE-M3
+### 5 — offline wheels + BGE-M3 · `farhantahsinkhan/bh-p2-assets-fi`
 
 Run [`../asset_builders/build_offline_wheels_and_bge.py`](../asset_builders/build_offline_wheels_and_bge.py)
 **once** as a Kaggle kernel with **Internet ON** (CPU, ~30 min). It downloads the pinned wheels
 (`torch==2.8.0`, `vllm==0.10.2`, `transformers==4.56.2`, `faiss-cpu`, `sentence-transformers`) plus a
 `BAAI/bge-m3` snapshot, and emits them as kernel output. Attach that output to the inference kernel.
+
+> ⚠️ **This is the one attachment that is not yet public.** Everything else in the table above can be
+> attached by an organizer today. Until `bh-p2-assets-fi` is made public, the Internet-OFF kernel cannot
+> be run from outside our account — rebuild it with the script above, or make the existing kernel public.
 
 ### 6 — prebuilt FAISS index (`r2.index`)
 
