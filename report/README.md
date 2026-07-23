@@ -1,6 +1,6 @@
 # Technical report
 
-**[`CutiePookieUrza_Technical_Report.pdf`](CutiePookieUrza_Technical_Report.pdf)** — 4 pages excluding
+**[`CutiePookieUrza_Report.pdf`](CutiePookieUrza_Report.pdf)** — 4 pages excluding
 references, IEEE conference format.
 
 > *Culture over Capacity: A Retrieval-Augmented, Fine-Tuning-Free Judge for Trustworthy and Culturally

@@ -35,7 +35,7 @@ budget.
 
 ## Contents
 
-- **[`qlora_finetune.ipynb`](qlora_finetune.ipynb)** — the run, annotated: the recipe, each flaw marked at
+- **[`CUTIEPOOKIEURZA_training_notebook.ipynb`](CUTIEPOOKIEURZA_training_notebook.ipynb)** — the run, annotated: the recipe, each flaw marked at
   the line that causes it, the results, and what we would change.
 
 This is a **lab-machine** notebook, not a Kaggle one. The rules make the training notebook optional and do

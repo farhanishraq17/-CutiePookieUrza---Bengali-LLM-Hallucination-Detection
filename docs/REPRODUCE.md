@@ -8,7 +8,7 @@ Produces `/kaggle/working/submission.csv` from the raw test set, offline, on 2×
 
 1. Attach the six inputs listed in [`ASSETS.md`](ASSETS.md).
 2. Accelerator **GPU T4 × 2** (`NvidiaTeslaT4`), Internet **OFF**.
-3. **Restart & Run All** on [`notebook/inference.ipynb`](../notebook/inference.ipynb).
+3. **Restart & Run All** on [`notebook/CUTIEPOOKIEURZA_inference_notebook.ipynb`](../notebook/CUTIEPOOKIEURZA_inference_notebook.ipynb).
 4. Submit `/kaggle/working/submission.csv` (columns `id,label`, integers).
 
 The notebook reads `/kaggle/input/competitions/bengali-hallucination/test set.csv` — the exact fixed path,
@@ -40,7 +40,7 @@ Both are **one-time** builds; the builders need Internet ON, the inference kerne
 
 ### Step 3 — create and configure the inference kernel
 
-Upload [`notebook/inference.ipynb`](../notebook/inference.ipynb) (or push
+Upload [`notebook/CUTIEPOOKIEURZA_inference_notebook.ipynb`](../notebook/CUTIEPOOKIEURZA_inference_notebook.ipynb) (or push
 [`notebook/p2_offline.py`](../notebook/p2_offline.py) as a Script — they are code-equivalent).
 
 Settings, per [`notebook/kernel-metadata.json`](../notebook/kernel-metadata.json):

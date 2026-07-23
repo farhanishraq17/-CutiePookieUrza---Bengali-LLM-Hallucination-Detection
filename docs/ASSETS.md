@@ -90,8 +90,6 @@ authoritative evidence for the idiom route, and a large part of the 0.871 → 0.
 Already public as **`farhantahsinkhan/bh-devpack-assets`**, and committed here at
 [`assets/bagdhara_index.json`](../assets/bagdhara_index.json).
 
-This is the authoritative evidence for the idiom route, and a large part of the 0.871 → 0.890 jump.
-
 ### 5 — offline wheels + BGE-M3 · `farhantahsinkhan/bh-p2-assets-fi`
 
 Run [`../asset_builders/build_offline_wheels_and_bge.py`](../asset_builders/build_offline_wheels_and_bge.py)
@@ -120,7 +118,7 @@ the kernel asserts `index.ntotal == len(passages)` at load.
 
 **No model checkpoint or trained weights of ours.** There are none — the judge is stock
 `Qwen/Qwen3-32B-AWQ` with zero fine-tuning. The one fine-tuning run we did complete regressed and was
-rejected; see [`../training/qlora_finetune.ipynb`](../training/qlora_finetune.ipynb).
+rejected; see [`../training/CUTIEPOOKIEURZA_training_notebook.ipynb`](../training/CUTIEPOOKIEURZA_training_notebook.ipynb).
 
 ---
 

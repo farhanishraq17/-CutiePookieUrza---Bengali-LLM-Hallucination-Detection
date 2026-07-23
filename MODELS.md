@@ -266,7 +266,7 @@ Three diagnosed causes:
    prior was load-bearing.
 
 **A pre-registered held-out gate caught it before a submission was spent.** Full write-up and the
-annotated code: [`training/qlora_finetune.ipynb`](training/qlora_finetune.ipynb).
+annotated code: [`training/CUTIEPOOKIEURZA_training_notebook.ipynb`](training/CUTIEPOOKIEURZA_training_notebook.ipynb).
 
 ### The TigerLLM track — an independent replication
 
@@ -365,7 +365,7 @@ updates all measurably failed. Knowledge injection and task-specific routing mea
 - [`docs/ASSETS.md`](docs/ASSETS.md) — where to obtain the weights, corpus, index and wheels
 - [`docs/RESULTS.md`](docs/RESULTS.md) — system-level progression, lever ablations, efficiency
 - [`docs/REPRODUCE.md`](docs/REPRODUCE.md) — running the inference kernel end to end
-- [`training/qlora_finetune.ipynb`](training/qlora_finetune.ipynb) — the Qwen3-32B fine-tuning negative result
+- [`training/CUTIEPOOKIEURZA_training_notebook.ipynb`](training/CUTIEPOOKIEURZA_training_notebook.ipynb) — the Qwen3-32B fine-tuning negative result
 - [`experiments/tigerllm-c1/`](experiments/tigerllm-c1/) — the TigerLLM C1 track: a second fine-tune that
   regressed, a calibration dead end, and the retrieval control that won
-- [`report/CutiePookieUrza_Technical_Report.pdf`](report/CutiePookieUrza_Technical_Report.pdf) — the paper
+- [`report/CutiePookieUrza_Report.pdf`](report/CutiePookieUrza_Report.pdf) — the paper

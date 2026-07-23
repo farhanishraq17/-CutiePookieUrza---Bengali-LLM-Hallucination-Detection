@@ -15,10 +15,10 @@
 
 | | Where |
 |---|---|
-| 📄 **Technical report** (4 pp, IEEE) | [`report/CutiePookieUrza_Technical_Report.pdf`](report/CutiePookieUrza_Technical_Report.pdf) |
-| 🎤 **Presentation** (onsite deck, 22 slides) | [`presentation/ICT_FEST_DATATHON_CUTIEPOOKIEURZA.pdf`](presentation/ICT_FEST_DATATHON_CUTIEPOOKIEURZA.pdf) |
-| 📓 **Inference notebook** (the submission) | [`notebook/inference.ipynb`](notebook/inference.ipynb) |
-| 🧪 **Training notebook** (optional; a negative result) | [`training/qlora_finetune.ipynb`](training/qlora_finetune.ipynb) |
+| 📄 **Technical report** (4 pp, IEEE) | [`report/CutiePookieUrza_Report.pdf`](report/CutiePookieUrza_Report.pdf) |
+| 🎤 **Presentation** (onsite deck, 22 slides) | [`presentation/CUTIEPOOKIEURZA_presentation.pdf`](presentation/CUTIEPOOKIEURZA_presentation.pdf) |
+| 📓 **Inference notebook** (the submission) | [`notebook/CUTIEPOOKIEURZA_inference_notebook.ipynb`](notebook/CUTIEPOOKIEURZA_inference_notebook.ipynb) |
+| 🧪 **Training notebook** (optional; a negative result) | [`training/CUTIEPOOKIEURZA_training_notebook.ipynb`](training/CUTIEPOOKIEURZA_training_notebook.ipynb) |
 | 🔬 **Model journey & per-band results** | [`MODELS.md`](MODELS.md) |
 | 🐯 **TigerLLM C1 experiment track** | [`experiments/tigerllm-c1/`](experiments/tigerllm-c1/) |
 | 📚 **Cited papers** (14 PDFs) | [`Research Papers/`](Research%20Papers/) |
@@ -138,11 +138,13 @@ report/                 the 4-page paper (PDF) + LaTeX source + figures
 Research Papers/        every work cited in the report, as PDFs, keyed to references.bib
 presentation/           the onsite presentation deck
 notebook/
-  inference.ipynb       THE submission notebook (Internet OFF)
+  CUTIEPOOKIEURZA_inference_notebook.ipynb
+                        THE submission notebook (Internet OFF)
   p2_offline.py         the same code as the validated Kaggle Script
   kernel-metadata.json  Kaggle config (GPU T4x2, Internet OFF) + attachments
 training/
-  qlora_finetune.ipynb  the Qwen3-32B fine-tuning negative result, annotated
+  CUTIEPOOKIEURZA_training_notebook.ipynb
+                        the Qwen3-32B fine-tuning negative result, annotated
 experiments/
   tigerllm-c1/          the TigerLLM C1 track: a 2nd fine-tune that regressed, a
                         calibration dead end, and the retrieval control that won
@@ -153,9 +155,9 @@ figures/                architecture, router, and the four result plots
 reference/              target_submission_0913.csv — compare your run's output to this
 ```
 
-`inference.ipynb` is derived mechanically from `p2_offline.py`, the script that produced the 0.913
-submission; the helper code is byte-identical and the only semantic change is an early-`return` becoming
-`raise SystemExit` at notebook top level. Equivalence is checked at the AST level.
+`CUTIEPOOKIEURZA_inference_notebook.ipynb` is derived mechanically from `p2_offline.py`, the script that
+produced the 0.913 submission; the helper code is byte-identical and the only semantic change is an
+early-`return` becoming `raise SystemExit` at notebook top level. Equivalence is checked at the AST level.
 
 ---
 
