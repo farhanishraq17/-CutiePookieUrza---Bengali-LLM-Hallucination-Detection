@@ -1,0 +1,28 @@
+{
+  "c1_train": {
+    "file_name": "/scratch/general/nfs1/u1592009/TimeWarp/FineTune_ICT_FEST/finetune_data/sft_c1_ready.train.jsonl",
+    "formatting": "sharegpt",
+    "columns": {
+      "messages": "messages"
+    },
+    "tags": {
+      "role_tag": "role",
+      "content_tag": "content",
+      "user_tag": "user",
+      "assistant_tag": "assistant"
+    }
+  },
+  "c1_val": {
+    "file_name": "/scratch/general/nfs1/u1592009/TimeWarp/FineTune_ICT_FEST/finetune_data/sft_c1_ready.val.jsonl",
+    "formatting": "sharegpt",
+    "columns": {
+      "messages": "messages"
+    },
+    "tags": {
+      "role_tag": "role",
+      "content_tag": "content",
+      "user_tag": "user",
+      "assistant_tag": "assistant"
+    }
+  }
+}

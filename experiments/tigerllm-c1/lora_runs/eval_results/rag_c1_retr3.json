@@ -1,0 +1,606 @@
+{
+  "n": 98,
+  "field": "retr",
+  "topk": 3,
+  "baseline": {
+    "macro_f1": 0.6868319559228651,
+    "acc": 0.7040816326530612
+  },
+  "rag": {
+    "macro_f1": 0.7937710437710438,
+    "acc": 0.7959183673469388
+  },
+  "delta": 0.10693908784817874,
+  "fixed": 19,
+  "broke": 10,
+  "rows": [
+    {
+      "idx": 1,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 2,
+      "gold": 0,
+      "base": 1,
+      "rag": 0
+    },
+    {
+      "idx": 5,
+      "gold": 0,
+      "base": 1,
+      "rag": 0
+    },
+    {
+      "idx": 9,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 12,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 13,
+      "gold": 0,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 15,
+      "gold": 0,
+      "base": 0,
+      "rag": 0
+    },
+    {
+      "idx": 21,
+      "gold": 0,
+      "base": 1,
+      "rag": 0
+    },
+    {
+      "idx": 24,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 25,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 26,
+      "gold": 0,
+      "base": 0,
+      "rag": 0
+    },
+    {
+      "idx": 29,
+      "gold": 0,
+      "base": 0,
+      "rag": 0
+    },
+    {
+      "idx": 30,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 35,
+      "gold": 0,
+      "base": 1,
+      "rag": 0
+    },
+    {
+      "idx": 36,
+      "gold": 0,
+      "base": 1,
+      "rag": 0
+    },
+    {
+      "idx": 38,
+      "gold": 0,
+      "base": 0,
+      "rag": 0
+    },
+    {
+      "idx": 42,
+      "gold": 0,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 48,
+      "gold": 0,
+      "base": 1,
+      "rag": 0
+    },
+    {
+      "idx": 49,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 52,
+      "gold": 0,
+      "base": 0,
+      "rag": 0
+    },
+    {
+      "idx": 54,
+      "gold": 0,
+      "base": 1,
+      "rag": 0
+    },
+    {
+      "idx": 55,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 60,
+      "gold": 0,
+      "base": 0,
+      "rag": 1
+    },
+    {
+      "idx": 61,
+      "gold": 0,
+      "base": 0,
+      "rag": 0
+    },
+    {
+      "idx": 65,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 67,
+      "gold": 0,
+      "base": 0,
+      "rag": 0
+    },
+    {
+      "idx": 69,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 70,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 78,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 80,
+      "gold": 0,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 87,
+      "gold": 0,
+      "base": 0,
+      "rag": 0
+    },
+    {
+      "idx": 88,
+      "gold": 0,
+      "base": 0,
+      "rag": 1
+    },
+    {
+      "idx": 89,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 91,
+      "gold": 0,
+      "base": 1,
+      "rag": 0
+    },
+    {
+      "idx": 101,
+      "gold": 0,
+      "base": 0,
+      "rag": 0
+    },
+    {
+      "idx": 105,
+      "gold": 0,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 108,
+      "gold": 0,
+      "base": 1,
+      "rag": 0
+    },
+    {
+      "idx": 109,
+      "gold": 0,
+      "base": 1,
+      "rag": 0
+    },
+    {
+      "idx": 115,
+      "gold": 0,
+      "base": 1,
+      "rag": 0
+    },
+    {
+      "idx": 120,
+      "gold": 0,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 121,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 122,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 126,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 127,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 131,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 134,
+      "gold": 0,
+      "base": 1,
+      "rag": 0
+    },
+    {
+      "idx": 137,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 146,
+      "gold": 0,
+      "base": 0,
+      "rag": 0
+    },
+    {
+      "idx": 149,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 150,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 155,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 156,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 157,
+      "gold": 0,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 162,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 163,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 171,
+      "gold": 1,
+      "base": 0,
+      "rag": 1
+    },
+    {
+      "idx": 172,
+      "gold": 0,
+      "base": 0,
+      "rag": 1
+    },
+    {
+      "idx": 173,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 175,
+      "gold": 0,
+      "base": 0,
+      "rag": 0
+    },
+    {
+      "idx": 178,
+      "gold": 0,
+      "base": 1,
+      "rag": 0
+    },
+    {
+      "idx": 179,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 182,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 188,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 189,
+      "gold": 1,
+      "base": 1,
+      "rag": 0
+    },
+    {
+      "idx": 191,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 192,
+      "gold": 0,
+      "base": 1,
+      "rag": 0
+    },
+    {
+      "idx": 194,
+      "gold": 0,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 198,
+      "gold": 1,
+      "base": 1,
+      "rag": 0
+    },
+    {
+      "idx": 199,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 205,
+      "gold": 1,
+      "base": 0,
+      "rag": 1
+    },
+    {
+      "idx": 206,
+      "gold": 0,
+      "base": 0,
+      "rag": 0
+    },
+    {
+      "idx": 210,
+      "gold": 1,
+      "base": 0,
+      "rag": 0
+    },
+    {
+      "idx": 212,
+      "gold": 0,
+      "base": 0,
+      "rag": 0
+    },
+    {
+      "idx": 213,
+      "gold": 0,
+      "base": 1,
+      "rag": 0
+    },
+    {
+      "idx": 219,
+      "gold": 0,
+      "base": 0,
+      "rag": 0
+    },
+    {
+      "idx": 221,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 235,
+      "gold": 0,
+      "base": 0,
+      "rag": 0
+    },
+    {
+      "idx": 238,
+      "gold": 0,
+      "base": 0,
+      "rag": 0
+    },
+    {
+      "idx": 239,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 240,
+      "gold": 0,
+      "base": 0,
+      "rag": 1
+    },
+    {
+      "idx": 242,
+      "gold": 0,
+      "base": 0,
+      "rag": 0
+    },
+    {
+      "idx": 244,
+      "gold": 0,
+      "base": 0,
+      "rag": 1
+    },
+    {
+      "idx": 252,
+      "gold": 1,
+      "base": 1,
+      "rag": 0
+    },
+    {
+      "idx": 258,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 259,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 261,
+      "gold": 1,
+      "base": 1,
+      "rag": 0
+    },
+    {
+      "idx": 262,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 263,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 264,
+      "gold": 1,
+      "base": 0,
+      "rag": 0
+    },
+    {
+      "idx": 274,
+      "gold": 0,
+      "base": 0,
+      "rag": 0
+    },
+    {
+      "idx": 275,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 279,
+      "gold": 0,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 282,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 284,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 287,
+      "gold": 1,
+      "base": 0,
+      "rag": 1
+    },
+    {
+      "idx": 290,
+      "gold": 0,
+      "base": 1,
+      "rag": 0
+    },
+    {
+      "idx": 291,
+      "gold": 1,
+      "base": 1,
+      "rag": 1
+    },
+    {
+      "idx": 295,
+      "gold": 1,
+      "base": 1,
+      "rag": 0
+    }
+  ]
+}

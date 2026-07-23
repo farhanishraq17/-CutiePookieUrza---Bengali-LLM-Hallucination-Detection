@@ -20,6 +20,7 @@
 | 📓 **Inference notebook** (the submission) | [`notebook/inference.ipynb`](notebook/inference.ipynb) |
 | 🧪 **Training notebook** (optional; a negative result) | [`training/qlora_finetune.ipynb`](training/qlora_finetune.ipynb) |
 | 🔬 **Model journey & per-band results** | [`MODELS.md`](MODELS.md) |
+| 🐯 **TigerLLM C1 experiment track** | [`experiments/tigerllm-c1/`](experiments/tigerllm-c1/) |
 | 📊 **Results, ablations, efficiency** | [`docs/RESULTS.md`](docs/RESULTS.md) |
 | 📦 **Assets & how to obtain them** | [`docs/ASSETS.md`](docs/ASSETS.md) |
 | ▶️ **How to run it** | [`docs/REPRODUCE.md`](docs/REPRODUCE.md) |
@@ -139,7 +140,10 @@ notebook/
   p2_offline.py         the same code as the validated Kaggle Script
   kernel-metadata.json  Kaggle config (GPU T4x2, Internet OFF) + attachments
 training/
-  qlora_finetune.ipynb  the fine-tuning negative result, annotated
+  qlora_finetune.ipynb  the Qwen3-32B fine-tuning negative result, annotated
+experiments/
+  tigerllm-c1/          the TigerLLM C1 track: a 2nd fine-tune that regressed, a
+                        calibration dead end, and the retrieval control that won
 asset_builders/         one-time builders: FAISS index, offline wheels+BGE-M3, corpus curation
 assets/                 c1_corpus_round2.jsonl (432k passages, Git LFS) + bagdhara_index.json
 docs/                   ASSETS / REPRODUCE / RESULTS

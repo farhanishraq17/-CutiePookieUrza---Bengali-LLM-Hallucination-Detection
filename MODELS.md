@@ -35,13 +35,13 @@ Everything we put on a leaderboard or a held-out gate.
 | QwQ-32B-AWQ | 32B, 4-bit | judge / voter | dev-299 0.8079 · LB **0.836** zero-shot · **0.860** + broad RAG | ensemble only |
 | Gemma-4-31B-it¹ | 31B | judge / voter | LB **0.850** zero-shot | ensemble only |
 | BanglaBERT NLI | 110M encoder | grounded-row override | LB 0.825–0.832 | ❌ rejected |
-| TigerLLM-9B-it | 9B, Bengali-native | C1 specialist / cascade | LB **0.801** standalone | ❌ rejected |
+| TigerLLM-9B-it² | 12B, Bengali-native | C1 specialist / cascade | LB **0.801** standalone | ❌ rejected |
 | Aya-Expanse-32B-AWQ | 32B, 4-bit | judge A/B | dev **0.6556** | ❌ dropped |
 | Qwen3.6-27B-AWQ¹ | 27B, 4-bit | judge A/B | — | 💀 unloadable |
 | Gemma-2 / Gemma-3 / GLM-4 | 27–32B | judge A/B | — | 💀 hardware-blocked |
 | Mistral-24B, R1-Distill-32B | 24–32B | 3rd voter | — | ❌ drag the vote |
 | QLoRA Qwen3-32B (60,026 rows) | 32B + r=16 | fine-tune | dev 0.832 → **0.708** (−0.124) | ❌ rejected |
-| QLoRA TigerLLM-9B (20k rows) | 9B + LoRA | fine-tune | dev 0.748 → **0.646** (−0.102) | ❌ rejected |
+| LoRA TigerLLM-9B (19,996 rows) | 12B + LoRA | fine-tune | dev 0.748 → **0.646** (−0.102) | ❌ rejected |
 | XLM-R NLI + eigenscore → XGBoost | white-box probe | uncertainty detector | 0.761 in-dist · **0.559** transfer | ❌ hurts the judge |
 | **BAAI/bge-m3** | 0.5B | retriever (not a judge) | — | ✅ **shipped** |
 | *frontier proprietary model* | — | reference point | dev **0.912** | context only |
@@ -50,6 +50,11 @@ We match a frontier proprietary model's dev score with an **open-weight model, o
 
 ¹ *Naming follows the paper. Our internal logs refer to this Gemma checkpoint by its 27B/31B lineage and
 to the 27B Qwen A/B as "Qwen3.6-27B"; the identifiers were not normalised across a month of lab notes.*
+
+² *"TigerLLM-9B" is the upstream name but a misnomer: it is **Gemma-3-12B** (13.19B parameters including
+a SigLIP vision tower, ~23 GB bf16). Consequences — it needs ZeRO-3 sharding to train, the vision tower
+must be frozen for this text-only task, and it deploys through GGUF/llama.cpp rather than vLLM. See
+[`experiments/tigerllm-c1/MODELS.txt`](experiments/tigerllm-c1/MODELS.txt).*
 
 ---
 
@@ -239,10 +244,13 @@ Every candidate for adding *more* diversity failed on hardware or on Bengali:
 
 ## 7. Fine-tuning — the negative result
 
+We ran **two** fine-tunes, on different model families, different frameworks and different hardware.
+Both regressed.
+
 | Fine-tune | Rows | Base | Tuned | Δ |
 |---|---:|---:|---:|---:|
 | Qwen3-32B, QLoRA r=16, 1 epoch, ~24 h on RTX 3090 | 60,026 | 0.832 | **0.708** | **−0.124** |
-| TigerLLM-9B, QLoRA | 20,000 | 0.748 | **0.646** | −0.102 |
+| TigerLLM-9B (Gemma-3-12B), LoRA r=16, 1 epoch, ZeRO-3 on 4 GPUs | 19,996 | 0.748 | **0.646** | −0.102 |
 
 The collapse landed **in the band the data was built to fix**: closed-book cultural knowledge went
 **0.809 → 0.618 (−0.191)**, idiom error 20% → 50%, math error 0% → 44%. Every dedicated slice got worse.
@@ -260,10 +268,46 @@ Three diagnosed causes:
 **A pre-registered held-out gate caught it before a submission was spent.** Full write-up and the
 annotated code: [`training/qlora_finetune.ipynb`](training/qlora_finetune.ipynb).
 
-**We state the claim carefully: this refutes our *recipe*, not fine-tuning.** With response masking,
-early stopping and a lower LR, a fine-tuned judge remains plausible. What the experiment does establish
-is that under a fixed GPU budget, curating retrievable knowledge returned more than updating weights —
-**+0.205 macro-F1** (0.913 vs 0.708) for the same hardware.
+### The TigerLLM track — an independent replication
+
+The second fine-tune was run by a separate workstream on separate hardware, and it is the more
+informative of the two because it also ran the *control*. Full detail:
+[`experiments/tigerllm-c1/`](experiments/tigerllm-c1/).
+
+| Subset | n | Base | LoRA ck-200 (0.36 ep) | LoRA 1 epoch |
+|---|---|---|---|---|
+| ALL | 299 | **0.7483** | 0.6414 | 0.6462 |
+| Closed-book (C1 proxy) | 167 | **0.6913** | 0.5946 | 0.6101 |
+| Grounded | 132 | **0.8231** | 0.7014 | 0.6890 |
+
+Three findings from it:
+
+1. **The same failure mode, reached by a different route.** Here the SFT targets were decisive-only
+   (`FINAL: 1`, no rationale), and the tuned model's mean output collapsed from **185 characters to 8**.
+   In the Qwen run, packing without response masking diluted the verdict signal. Different mechanisms,
+   identical outcome: **what broke was the model's ability to reason before judging** — which is exactly
+   what the −0.075 thinking-off measurement predicts.
+2. **Not an over-training problem.** Checkpoint-200, at 0.36 of an epoch, is *already* regressed — the
+   damage lands by ~step 30. The cause is the target format, not the step count.
+3. **Calibration is not the lever either.** Extracting `P(faithful)` from the logits found **289/290
+   rows saturated** at p ≥ 0.99 or p < 0.01, and of the closed-book rows called faithful at p ≥ 0.99 only
+   **62% actually are**. Confident knowledge errors, not calibration errors — the same conclusion the
+   self-consistency and white-box-probing experiments reached on the 32B judge, now confirmed on a
+   second architecture.
+
+**And the control worked.** On the same model, same rows, changing *only* the injected context,
+retrieval took C1 from **0.687 → ~0.78 honest** (selection-CV corrected; in-sample best 0.826) — landing
+the weak band at grounded-band quality (0.823). All 10/10 retrieval configs beat closed-book, and k=3–5
+beat both k=1 and k=8, independently reproducing the light-injection finding from the main system.
+
+So on **two model families, two frameworks and two evaluation surfaces**, fine-tuning lost and retrieval
+won. That is the strongest form of this claim we can make from our own data.
+
+**We still state it carefully: this refutes our *recipes*, not fine-tuning.** With response masking,
+rationale-bearing targets, early stopping and a lower LR, a fine-tuned judge remains plausible — and the
+TigerLLM writeup names grounded rationale distillation as the specific thing to try next. What the
+experiments establish is that under a fixed GPU budget, curating retrievable knowledge returned more than
+updating weights — **+0.205 macro-F1** (0.913 vs 0.708) for the same hardware.
 
 ### White-box probing (also rejected)
 
@@ -321,5 +365,7 @@ updates all measurably failed. Knowledge injection and task-specific routing mea
 - [`docs/ASSETS.md`](docs/ASSETS.md) — where to obtain the weights, corpus, index and wheels
 - [`docs/RESULTS.md`](docs/RESULTS.md) — system-level progression, lever ablations, efficiency
 - [`docs/REPRODUCE.md`](docs/REPRODUCE.md) — running the inference kernel end to end
-- [`training/qlora_finetune.ipynb`](training/qlora_finetune.ipynb) — the fine-tuning negative result
+- [`training/qlora_finetune.ipynb`](training/qlora_finetune.ipynb) — the Qwen3-32B fine-tuning negative result
+- [`experiments/tigerllm-c1/`](experiments/tigerllm-c1/) — the TigerLLM C1 track: a second fine-tune that
+  regressed, a calibration dead end, and the retrieval control that won
 - [`report/CutiePookieUrza_Technical_Report.pdf`](report/CutiePookieUrza_Technical_Report.pdf) — the paper

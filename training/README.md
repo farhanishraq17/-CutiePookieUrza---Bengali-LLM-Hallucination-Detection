@@ -42,11 +42,26 @@ This is a **lab-machine** notebook, not a Kaggle one. The rules make the trainin
 not require it to be Kaggle-runnable. It needs a single **24 GB+ GPU** (3090/4090/A5000/L4) and the
 `FineTuning/` bundle for its data and render module.
 
+## The second fine-tune
+
+A separate workstream fine-tuned **TigerLLM-9B** (really Gemma-3-12B) as a C1 specialist, on different
+hardware with a different framework. It regressed too — ALL 0.748 → 0.646, closed-book 0.691 → 0.610 —
+by a *different* mechanism: decisive-only SFT targets collapsed the model's mean output from 185
+characters to 8, training away the step-by-step reasoning. Different cause, same casualty: **the ability
+to reason before judging.**
+
+That track also ran the control we did not: on the same model and the same rows, changing *only* the
+injected context, retrieval took C1 from 0.687 to **~0.78 honest**. Full detail, including the
+selection-CV correction and the calibration dead end, in
+[`../experiments/tigerllm-c1/`](../experiments/tigerllm-c1/).
+
+Two model families, two frameworks, two evaluation surfaces — fine-tuning lost both times, retrieval won.
+
 ## Scope of the claim
 
-This refutes **our recipe**, not fine-tuning as an approach. With response masking, earlier stopping and a
-lower learning rate, a fine-tuned Bengali hallucination judge remains plausible — we say so in the paper.
-What the experiment does establish is that under a fixed GPU budget, curating retrievable knowledge
-returned more than updating weights.
+This refutes **our recipes**, not fine-tuning as an approach. With response masking, rationale-bearing
+targets, earlier stopping and a lower learning rate, a fine-tuned Bengali hallucination judge remains
+plausible — we say so in the paper. What the experiments establish is that under a fixed GPU budget,
+curating retrievable knowledge returned more than updating weights.
 
 See [`../MODELS.md`](../MODELS.md) §7 for how this fits the wider model journey.

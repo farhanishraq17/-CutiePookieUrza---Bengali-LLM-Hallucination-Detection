@@ -1,0 +1,9 @@
+model_name_or_path: md-nishat-008/TigerLLM-9B-it
+adapter_name_or_path: /scratch/general/nfs1/u1592009/TimeWarp/FineTune_ICT_FEST/lora_runs/tiger9b_c1_lora_v1/checkpoint-200
+template: gemma3
+finetuning_type: lora
+trust_remote_code: false
+export_dir: /scratch/general/nfs1/u1592009/TimeWarp/FineTune_ICT_FEST/lora_runs/tiger9b_c1_merged_ckpt200
+export_size: 5
+export_device: cpu
+export_legacy_format: false

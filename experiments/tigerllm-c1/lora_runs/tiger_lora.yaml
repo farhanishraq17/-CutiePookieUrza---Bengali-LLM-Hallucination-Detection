@@ -1,0 +1,53 @@
+### model
+model_name_or_path: md-nishat-008/TigerLLM-9B-it
+trust_remote_code: false
+flash_attn: sdpa
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target: all
+freeze_vision_tower: true
+freeze_multi_modal_projector: true
+freeze_language_model: false
+
+### distributed
+deepspeed: /scratch/general/nfs1/u1592009/TimeWarp/FineTune_ICT_FEST/lora_runs/ds_z3_nooffload.json
+
+### dataset
+dataset: c1_train
+dataset_dir: /scratch/general/nfs1/u1592009/TimeWarp/FineTune_ICT_FEST/lora_runs
+template: gemma3
+cutoff_len: 1024
+overwrite_cache: true
+preprocessing_num_workers: 16
+dataloader_num_workers: 4
+
+### output
+output_dir: /scratch/general/nfs1/u1592009/TimeWarp/FineTune_ICT_FEST/lora_runs/tiger9b_c1_lora_v1
+logging_steps: 10
+save_strategy: steps
+save_steps: 200
+save_total_limit: 4
+plot_loss: true
+overwrite_output_dir: true
+save_only_model: true
+report_to: none
+
+### train
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 2
+learning_rate: 1.0e-4
+num_train_epochs: 1.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+bf16: true
+fp16: false
+gradient_checkpointing: true
+ddp_timeout: 180000000
+seed: 42
+resume_from_checkpoint: null

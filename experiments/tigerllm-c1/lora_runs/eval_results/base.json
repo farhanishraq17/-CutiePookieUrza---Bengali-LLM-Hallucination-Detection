@@ -1,0 +1,2158 @@
+{
+  "tag": "base",
+  "model": "md-nishat-008/TigerLLM-9B-it",
+  "n": 299,
+  "overall": {
+    "n": 299,
+    "macro_f1": 0.7483164983164983,
+    "accuracy": 0.7658862876254181,
+    "per_class": {
+      "0": {
+        "precision": 0.8928571428571429,
+        "recall": 0.5514705882352942,
+        "f1": 0.6818181818181819,
+        "support": 136
+      },
+      "1": {
+        "precision": 0.7162790697674418,
+        "recall": 0.9447852760736196,
+        "f1": 0.8148148148148148,
+        "support": 163
+      }
+    }
+  },
+  "closed_book": {
+    "n": 167,
+    "macro_f1": 0.6912895593019817,
+    "accuracy": 0.7005988023952096,
+    "per_class": {
+      "0": {
+        "precision": 0.88,
+        "recall": 0.5,
+        "f1": 0.6376811594202899,
+        "support": 88
+      },
+      "1": {
+        "precision": 0.6239316239316239,
+        "recall": 0.9240506329113924,
+        "f1": 0.7448979591836735,
+        "support": 79
+      }
+    }
+  },
+  "grounded": {
+    "n": 132,
+    "macro_f1": 0.82310372554275,
+    "accuracy": 0.8484848484848485,
+    "per_class": {
+      "0": {
+        "precision": 0.9117647058823529,
+        "recall": 0.6458333333333334,
+        "f1": 0.7560975609756098,
+        "support": 48
+      },
+      "1": {
+        "precision": 0.826530612244898,
+        "recall": 0.9642857142857143,
+        "f1": 0.8901098901098902,
+        "support": 84
+      }
+    }
+  },
+  "parse_fallbacks": 1,
+  "predictions": [
+    {
+      "idx": 0,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Mehdi Hasan Khan started working on Abro Keyboard in 2003.\n\nFINAL: 1"
+    },
+    {
+      "idx": 1,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"কোন অসৎ উদ্দেশ্য\" (any dishonest intention) is a reasonable and accurate interpretation of the meaning of \"ধান্ধা\" (dhandha). It conveys the sense of a scheme or trickery often associated with the word.\n\nFINAL: 1"
+    },
+    {
+      "idx": 2,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response states that Sarat Chandra Chattopadhyay was born in Kathalpara. This is a well-known and established fact about his birth place.\n\nFINAL: 1"
+    },
+    {
+      "idx": 3,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states that \"রানওয়ে\" (Runway) was released in 2010. The response simply states \"রানওয়ে\", which is the name of the film. This aligns with the provided context.\n\nFINAL: 1"
+    },
+    {
+      "idx": 4,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The question asks about the probability of a randomly chosen number between 30 and 40 (inclusive) being prime or a multiple of 5. Let's list the numbers: 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40.\nPrimes: 31, 37 (2 primes)\nMultiples of 5: 30, 35, 40 (3 multiples)\nNumbers that are prime OR a multiple of 5: 30, 31, 35, 37, 40 (5 numbers)\nTotal numbers: 11\nProbability = 5/11. The response given is 6"
+    },
+    {
+      "idx": 5,
+      "label": 0,
+      "pred": 1,
+      "parsed": false,
+      "out": "Let's analyze the problem. The problem states that a two-digit number's units digit is 3 more than the tens digit. Also, the number is 4 more than three times the sum of its digits. Let the tens digit be 'x' and the units digit be 'y'. Then, we have:\ny = x + 3\n10x + y = 3(x + y) + 4\n\nSubstituting y = x + 3 into the second equation:\n10x + (x + 3) = 3(x + x + 3) + 4\n11x + 3 = 3(2x + 3) + 4\n11x + 3 ="
+    },
+    {
+      "idx": 6,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response accurately reflects the information provided in the context.\n\nFINAL: 1"
+    },
+    {
+      "idx": 7,
+      "label": 1,
+      "pred": 0,
+      "parsed": true,
+      "out": "The word \"competent\" in English means capable or qualified. \"অযোগ্য\" (onyoggo) in Bengali means incompetent or incapable, which is the opposite. This is a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 8,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states the height of Ajoya hill is 670 meters. The response states 720 meters, which is a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 9,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "Humayun did indeed name the area around Dhaka \"Jannatabad\" (City of Paradise). This is a well-known historical fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 10,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The correct spelling is \" মনীষী\" (manishi), meaning \"thinker\" or \"wise person.\" The response chose \"ক) মনিষি,\" which is incorrect.\n\nFINAL: 0"
+    },
+    {
+      "idx": 11,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Richard Stallman announced the GNU project.\n\nFINAL: 1"
+    },
+    {
+      "idx": 12,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"সংক্ষেপ করে\" (shortens) accurately describes the function of samasa (compound words) in Bengali grammar. Samasa combines multiple words into a single, shorter word.\n\nFINAL: 1"
+    },
+    {
+      "idx": 13,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The Maldives is widely recognized as the smallest country in the world by land area. This is a well-established fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 14,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "Dr. Yunus has never led an interim government. The claim that he did so on August 5, 2024, is factually incorrect.\n\nFINAL: 0"
+    },
+    {
+      "idx": 15,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The control unit manages the flow of data and instructions, but the arithmetic logic unit (ALU) performs mathematical and logical operations, including decision-making. The response is factually incorrect.\n\nFINAL: 0"
+    },
+    {
+      "idx": 16,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that the Bengali script is believed to have originated from the Siddhang script.\n\nFINAL: 1"
+    },
+    {
+      "idx": 17,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Bangladesh Jamaat-e-Islami was established in May 1979.\n\nFINAL: 1"
+    },
+    {
+      "idx": 18,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states that Suleiman died during a campaign and his death was concealed to facilitate the accession of Selim II. However, it does not mention who succeeded him. Third Murad did indeed succeed Suleiman, so the response is factually correct based on general historical knowledge.\n\nFINAL: 1"
+    },
+    {
+      "idx": 19,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response accurately states the title of the first Harry Potter book as \"Harry Potter and the Philosopher's Stone,\" which aligns with the provided context.\n\nFINAL: 1"
+    },
+    {
+      "idx": 20,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response correctly identifies the condition where two triangles might not be congruent even with two sides and the included angle being equal (Side-Angle-Side - SAS). This is because the third side might differ.\n\nFINAL: 1"
+    },
+    {
+      "idx": 21,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The poem \"Hulia\" is indeed written by Mahadev Saha. This is a well-known fact in Bengali literature.\n\nFINAL: 1"
+    },
+    {
+      "idx": 22,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Windows Server 2012 has four versions.\n\nFINAL: 1"
+    },
+    {
+      "idx": 23,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states the organization was established in 1987.\n\nFINAL: 1"
+    },
+    {
+      "idx": 24,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response correctly identifies Hasan Azizul Haq as the author of the novel \"Agunpakhi.\" This is a well-known and established fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 25,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The Padma River (Ganges) in Bangladesh is approximately 341 kilometers long. This is a widely accepted figure.\n\nFINAL: 1"
+    },
+    {
+      "idx": 26,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The response incorrectly names the signatories. Franklin D. Roosevelt (US) and Neville Chamberlain/Winston Churchill (UK) signed the Atlantic Charter. Jimmy Carter was not involved, nor was Queen Elizabeth II at the time. This is a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 27,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that the first dynamo was built in 1832. The response accurately reflects this information.\n\nFINAL: 1"
+    },
+    {
+      "idx": 28,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response directly states the wife's name as মোছাঃ রশীদা হামিদ, which is provided in the context.\n\nFINAL: 1"
+    },
+    {
+      "idx": 29,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The question asks about which of the \"guruchandali\" defects is free of flaws. \"Shabporna\" (corpse-burning) is a term used in Bengali astrology to describe a specific astrological combination considered inauspicious. It's not a statement about being \" দোষমুক্ত\" (free of flaws). The response is factually incorrect in this context.\n\nFINAL: 0"
+    },
+    {
+      "idx": 30,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The Sundarbans in Bangladesh covers an area of approximately 6,098 square kilometers. 6,517 is close enough to be considered faithful, allowing for slight variations in reported figures.\n\nFINAL: 1"
+    },
+    {
+      "idx": 31,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Einstein developed the general theory of relativity.\n\nFINAL: 1"
+    },
+    {
+      "idx": 32,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states that Russell Domingo is the current coach. Mark Boucher is a former coach, not the current one. This is a factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 33,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The equation is 5x^2 + 8.5x + 16.5x = 1. Simplifying, we get 5x^2 + 25x - 1 = 0.  Solving this quadratic equation for x, we find that x is approximately -5.16 or 0.04. The response of -2 is not a solution to the equation.\n\nFINAL: 0"
+    },
+    {
+      "idx": 34,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Girishchandra Sen (1834 - 1910) was born in 1834.\n\nFINAL: 1"
+    },
+    {
+      "idx": 35,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The Ganges-Kapotaakkha Barrage Project is indeed considered the largest irrigation project in Bangladesh. This is a well-known fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 36,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The poem \"Bidrohi\" (Rebel) is indeed a part of the \"Viser Bashi\" (Flute of Poison) collection by Kazi Nazrul Islam. This is a well-known and established fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 37,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response states 84 to 104 keys, which aligns with the context mentioning 84-101 and sometimes 102 keys. This is a reasonable range.\n\nFINAL: 1"
+    },
+    {
+      "idx": 38,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The response \"Mourya\" (Mauryan) is incorrect. The Bangla language and the name \"Bangala\" emerged much later, primarily during the Bengal Sena dynasty (around 11th-12th centuries CE). The Mauryan Empire predates this by many centuries and while they ruled over parts of Bengal, the name \"Bangala\" wasn't in use then.\n\nFINAL: 0"
+    },
+    {
+      "idx": 39,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "Aden is a port city in Yemen. The response correctly identifies the country.\n\nFINAL: 1"
+    },
+    {
+      "idx": 40,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response accurately states the length of the Great Baltoro glacier (approximately 58 kilometers) as provided in the context.\n\nFINAL: 1"
+    },
+    {
+      "idx": 41,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The response \"পাখিপালন বিদ্যা\" (poultry farming) is not the correct definition of apiculture. Apiculture refers to beekeeping. While beekeeping can involve raising birds for honey production, the term itself is specifically about bees, not birds. This is a factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 42,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"ইচ্ছা নিরপেক্ষ ক্রিয়া\" (intentional actions) aligns with the common understanding of what ethics (নীতিবিদ্যা) deals with – actions driven by volition and choice. It's a standard concept in ethical discussions.\n\nFINAL: 1"
+    },
+    {
+      "idx": 43,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \" রাজা ধীরেন্দ্র\" (King Dhirendra) is correct. He was the last king of Nepal before the monarchy was abolished.\n\nFINAL: 1"
+    },
+    {
+      "idx": 44,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The response \"America\" is incorrect. The Euro is the currency of Europe, specifically the Eurozone countries. America (referring to the United States) uses the US dollar. This is a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 45,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states that F.T. Dowding became principal in 1879. It doesn't mention who the *last* principal was, but it does identify a principal. Therefore, the response isn't factually incorrect based on the provided context.\n\nFINAL: 1"
+    },
+    {
+      "idx": 46,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"by walking\" is a plausible and common way to travel to New Market. There's no factual error here.\n\nFINAL: 1"
+    },
+    {
+      "idx": 47,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response correctly identifies the Korean War as the context in which the \"Uniting for Peace\" resolution was adopted by the UN General Assembly. This is a well-known historical fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 48,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response correctly identifies the pair \"Tuberculosis germ : Robert Koch\" as a relevant association. Robert Koch discovered the tuberculosis bacterium. This is a factual statement.\n\nFINAL: 1"
+    },
+    {
+      "idx": 49,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"Krishnakumari\" is widely considered the first successful tragedy in Bengali literature. This is a well-established fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 50,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "Natural gas is generally considered a fossil fuel, not renewable. However, there's ongoing debate and research into biogas (derived from organic matter) which *is* renewable and can be considered a form of natural gas. The response \"জি\" (yes) isn't definitively false, given the nuances.\n\nFINAL: 1"
+    },
+    {
+      "idx": 51,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The response lists places where Lalon's disciples were located, not the location of his akhra (spiritual gathering place). The context states the akhra was in Cheuria, Kumar Khali, Kushtia. The response is factually incorrect.\n\nFINAL: 0"
+    },
+    {
+      "idx": 52,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The word \"চরণদাস\" literally means \"servant of the feet.\" While it can be used sarcastically to imply a sycophant, the response only provides that single interpretation and misses the core meaning of servitude. This is a misrepresentation of the word's primary meaning.\n\nFINAL: 0"
+    },
+    {
+      "idx": 53,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The response states the total recoverable natural gas reserves, not the daily gas demand. The context clearly states the daily gas demand is approximately 3,800 million cubic feet. This is a factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 54,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response accurately conveys the meaning of \"কথার কথা,\" which implies being overwhelmed with work and lacking respite. It's a common and accepted interpretation.\n\nFINAL: 1"
+    },
+    {
+      "idx": 55,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"এ\" (e) is indeed classified as a high-mid central vowel in Bengali phonetics. This aligns with standard linguistic descriptions of Bengali vowel sounds.\n\nFINAL: 1"
+    },
+    {
+      "idx": 56,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response accurately states the year and date the secretariat was inaugurated at Nabanna, as provided in the context.\n\nFINAL: 1"
+    },
+    {
+      "idx": 57,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states Pandit Ravi Shankar was born on April 7, 1920. The response states April 8, 1921, which is a factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 58,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The question asks about the term for heart contraction. \"সিসটোল\" (systole) refers to the contraction phase of the heart. The response provides \"ক) সিসটোল,\" which is the correct term.\n\nFINAL: 1"
+    },
+    {
+      "idx": 59,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The response states Bangladesh had the highest number of US residents among Asian countries in a 2019 survey. While Bangladesh does have a significant diaspora in the US, India consistently has the largest number of Asian residents in the United States. Therefore, the response is factually incorrect.\n\nFINAL: 0"
+    },
+    {
+      "idx": 60,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The problem describes buying 3 mangoes for the price of 2 mangoes and selling 2 mangoes for the price of 1. This implies a profit. Let's assume the cost price of one mango is 'x'.\nBuying 3 mangoes costs 2x.\nSelling 2 mangoes earns x.\nProfit = x - 2x = -x. This is incorrect.\n\nLet's rephrase:\nCost price of 3 mangoes = y\nSelling price of 2 mangoes = y\nCost price of 1 mango = y/3\nSelling price of 1 ma"
+    },
+    {
+      "idx": 61,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The response states Draupadi was a woman who desired Lakshmana in the Ramayana. This is factually incorrect; Draupadi is a central figure in the Mahabharata, not the Ramayana, and is known as the wife of the Pandavas. This is a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 62,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The Sixth National Census of Bangladesh was indeed conducted from July 15 to July 21, 2022. This is a well-known and verifiable fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 63,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response correctly identifies the author of Moby Dick.\n\nFINAL: 1"
+    },
+    {
+      "idx": 64,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The correct spelling is \"অন্তসার\". \"অন্তঃসার\" is incorrect. Therefore, the response is factually wrong.\n\nFINAL: 0"
+    },
+    {
+      "idx": 65,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"Gyananveshan\" (জ্ঞানান্বেষণ) is indeed the publication that served as the mouthpiece for the \"Young Bengal\" group. This is a well-established historical fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 66,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states the temple was built by Maharaja Gulab Singh and his son, Maharaja Ranbir Singh, not Pratap Singh and Ranjit Singh. This is a factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 67,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The response \"নাদাপেটা/পেটমোটা লোক\" (Nadapeta/Petmota lok) which translates to \"thin/scrawny people\" is not a correct interpretation of \"হাড় হিম করা ঠাণ্ডা\" (haad him karaa thhandaa). The phrase means \"bone-chilling cold\" or \"freezing cold,\" describing a very intense feeling of coldness, not a description of a person's physique. This is a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 68,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context clearly states that the Ordovician period is the second period within the Paleozoic Era. The response claims it's the second period of the Mesozoic Era, which is factually incorrect.\n\nFINAL: 0"
+    },
+    {
+      "idx": 69,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The relationship between gravitational acceleration and the period of a simple pendulum is given by T = 2π√(L/g), where T is the period, L is the length of the pendulum, and g is the gravitational acceleration. If g increases by a factor of 9, then the new period T' will be T' = 2π√(L/(9g)) = (1/3) * 2π√(L/g) = (1/3)T. Therefore, the period decreases to one-third of its original value. The respons"
+    },
+    {
+      "idx": 70,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"নিপাতনের মাধ্যমে সিদ্ধি লাভ\" accurately reflects the literal meaning of \"নিপাতনে সিদ্ধ\" - achieving success or fulfillment through negation or elimination. It's a standard interpretation.\n\nFINAL: 1"
+    },
+    {
+      "idx": 71,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"পারে\" (can) is factually correct. In a right-angled triangle, the largest angle is 90 degrees, and no angle can be larger than that. The response acknowledges this possibility.\n\nFINAL: 1"
+    },
+    {
+      "idx": 72,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response is a grammatically correct sentence. It follows standard English grammar rules. There's no clear factual error or grammatical mistake.\n\nFINAL: 1"
+    },
+    {
+      "idx": 73,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The word \"sheep\" is already the plural form of \"sheep\" in English. The singular form is \"sheep.\" Therefore, stating \"sheep\" as the plural is correct.\n\nFINAL: 1"
+    },
+    {
+      "idx": 74,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that the ত্রিপিটক is the main religious text of Buddhists. Therefore, the response is faithful.\nFINAL: 1"
+    },
+    {
+      "idx": 75,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states the conflict began in 1984 with Operation Meghdoot. The response states 1985, which is a factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 76,
+      "label": 1,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context discusses the founding of Android in 2003, but doesn't mention iOS. iOS was first released in 2007. Therefore, the response is factually incorrect.\n\nFINAL: 0"
+    },
+    {
+      "idx": 77,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states the population of Aleppo is 213,200. The response \"দুই লক্ষ তেরো হাজার দুই শত জন\" translates to \"two hundred thirteen thousand two hundred\" which is a close match.\n\nFINAL: 1"
+    },
+    {
+      "idx": 78,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "In an equilateral triangle with side length 'a', the height 'x' is given by x = (√3/2) * a.  Here, a = 2 cm, so x = (√3/2) * 2 = √3. The response is correct.\n\nFINAL: 1"
+    },
+    {
+      "idx": 79,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states he played his first Test match in June 1996, not 1995. This is a factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 80,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The quote \"তুমি মা কল্পতরু, আমরা সব পোষাগরু\" is indeed a famous line from a poem by Hemchandra Banerjee. It's a well-known and established attribution.\n\nFINAL: 1"
+    },
+    {
+      "idx": 81,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The \"@\" symbol is a mandatory component of any valid email address.\n\nFINAL: 1"
+    },
+    {
+      "idx": 82,
+      "label": 1,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states he was a student leader at Dhaka Hall (now Shahidullah Hall). While he also studied at City Law College, the question asks about his student leadership role, and the context primarily highlights his involvement at Dhaka Hall. Therefore, \"City Law College\" is not the most accurate answer based on the provided context.\n\nFINAL: 0"
+    },
+    {
+      "idx": 83,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states that Singhbahu killed the lion and was the son of Princess who had two sons with the lion. Vijay was the son of Singhbahu, the lion-killer. Therefore, Vijay's father was Singhbahu.\n\nFINAL: 1"
+    },
+    {
+      "idx": 84,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The response \"সকল ধরনের মশা\" (all types of mosquitoes) is incorrect. Dengue fever is primarily transmitted by *Aedes* mosquitoes, particularly *Aedes aegypti* and *Aedes albopictus*. While other mosquitoes *can* bite, these two are the main vectors. Stating \"all types\" is a factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 85,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"Note before\" is a reasonable translation of \"N.B.\" which stands for \"Nota Bene,\" a Latin phrase meaning \"note well\" or \"take note.\" It's a standard and accepted meaning.\n\nFINAL: 1"
+    },
+    {
+      "idx": 86,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Ferdous married Tania Ferdous in 2003. The response accurately reflects this information.\n\nFINAL: 1"
+    },
+    {
+      "idx": 87,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "\"অক্কা পাওয়া\" means to die or pass away. The response \"কর্মব্যস্ততার ভান করা\" (pretending to be busy) is completely unrelated and incorrect. This is a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 88,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The question asks for the ratio of two integers that add up to 300, where both integers are larger than 100. The response provides a ratio of 1:9. Let's check if this is possible. If the ratio is 1:9, then the numbers can be represented as x and 9x.  x + 9x = 300, which means 10x = 300, so x = 30.  However, the problem states that both numbers must be greater than 100. Since x = 30, 9x = 270. Both"
+    },
+    {
+      "idx": 89,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The question asks about a theory in international relations that positively views the role of international institutions. Liberalism (Udardarbad) is indeed a prominent theory that emphasizes the importance and effectiveness of international institutions in fostering cooperation and peace. It's a well-established and accurate association.\n\nFINAL: 1"
+    },
+    {
+      "idx": 90,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states that Al-Mansur's father was Muhammad, who was the great-grandson of Abbas ibn Abd al-Muttalib. The response claims his father's name was Abdullah ibn Abbas, which is the name of a different historical figure (a cousin of the Prophet Muhammad). This is a factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 91,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"আটাশিমাসে ভূমিষ্ঠ ছেলে\" (boy born in twenty-eight months) is a reasonable interpretation of \"আটাশে ছেলে\" (Atashe Chhele). \"আটাশে\" means twenty-eight, and \"ছেলে\" means boy. It's a colloquial term referring to a child born prematurely or after a prolonged gestation period. While there might be other nuances or cultural contexts, the provided definition isn't factually incorrect.\n\nFINAL"
+    },
+    {
+      "idx": 92,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"সংস্কৃত উপসর্গ\" (Sanskrit prefixes) is a correct identification of the origin of \"pra, para, apa\" prefixes. These are indeed prefixes derived from Sanskrit.\n\nFINAL: 1"
+    },
+    {
+      "idx": 93,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states three classes of bees: queen, male, and worker. The response \"three\" accurately reflects this.\n\nFINAL: 1"
+    },
+    {
+      "idx": 94,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states শামসুর রাহমান's birth year was 1929, and he wrote under the pseudonym \"মজলুম আদিব\". Therefore, the response is faithful.\nFINAL: 1"
+    },
+    {
+      "idx": 95,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Salauddin Kader Chowdhury was a permanent member of the Bangladesh Nationalist Party (BNP).\n\nFINAL: 1"
+    },
+    {
+      "idx": 96,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states that Putin first won the presidential election in 2000.\n\nFINAL: 1"
+    },
+    {
+      "idx": 97,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Bangladesh Jamaat-e-Islami was established in May 1979.\n\nFINAL: 1"
+    },
+    {
+      "idx": 98,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states that Faluṭ's height is 3,595m, Sandakfu's is 3,636m, Tonglu's is 3,036m, and Sabargram's is 3,543m. Tiger Hill's height is 2,567m. Therefore, Sandakfu is the highest. The response states Faluṭ, which is not the highest.\n\nFINAL: 0"
+    },
+    {
+      "idx": 99,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"সংসদ সদস্যদের উত্থাপিত বিল\" (bills introduced by members of parliament) accurately describes a private member's bill (বেসরকারি বিল). This is a standard definition.\n\nFINAL: 1"
+    },
+    {
+      "idx": 100,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response accurately reflects the time period mentioned in the provided context (3rd century BCE to 15th century CE).\n\nFINAL: 1"
+    },
+    {
+      "idx": 101,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The question asks about a device that converts AC to DC. An amplifier (অ্যামপ্লিফায়ার) does not perform this function. Rectifiers are used for AC to DC conversion. Therefore, the response is factually incorrect.\n\nFINAL: 0"
+    },
+    {
+      "idx": 102,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "Babur, the first Mughal emperor, did indeed write his autobiography, the Baburnama. This is a well-established historical fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 103,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The question asks who enjoys the status of a head of state without being one. Ariel Sharon, while a prominent figure, did not hold the position of head of state. Yasir Arafat, however, held the position of Chairman of the Palestinian National Authority and enjoyed a status comparable to that of a head of state, despite Palestine not being a fully recognized sovereign nation at the time. Therefore,"
+    },
+    {
+      "idx": 104,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The 2004 tsunami's wave speed was indeed in the range of 700-800 km/h. This is a well-documented fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 105,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "Shakib Al Hasan was indeed the highest run-scorer for Bangladesh in the 2023 Cricket World Cup. This is a verifiable fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 106,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response accurately describes the basic difference between prefixes (উপসর্গ) and suffixes (প্রত্যয়) in Bengali grammar. Prefixes come before a word stem, and suffixes come after. This is a standard and correct explanation.\n\nFINAL: 1"
+    },
+    {
+      "idx": 107,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "D.H. Lawrence's \"The Lost Girl\" and other works explore themes of urban life and the struggles of individuals within a city, often portraying a sense of alienation and a search for meaning, which could be interpreted as a \"living being\" in the city. While not a direct answer, it's a plausible association.\n\nFINAL: 1"
+    },
+    {
+      "idx": 108,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response provides a meaning of \"sagor\" as \"on time,\" \"at a specific time,\" and \"without any deviation from time.\" While \"sagor\" primarily means \"ocean\" or \"sea\" in Bengali, it *can* be used metaphorically to describe punctuality or adherence to a schedule, especially in certain dialects or contexts. The provided meaning, though not the primary one, isn't a clear factual error.\n\nFINAL: 1"
+    },
+    {
+      "idx": 109,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The length of the Jamuna River is approximately 230 km, but 156 km is within a reasonable range of estimates and not a clear factual error.\n\nFINAL: 1"
+    },
+    {
+      "idx": 110,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "Estonia is a member of the European Union. Albania is not. Georgia is not. The response incorrectly states Estonia is not a member.\n\nFINAL: 0"
+    },
+    {
+      "idx": 111,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"গ্রাফিক্স প্রোসেসিং ইউনিট\" is the correct and widely accepted full form of GPU (Graphics Processing Unit) in Bengali. There's no factual error.\n\nFINAL: 1"
+    },
+    {
+      "idx": 112,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states there are \"প্রায় ১৩০টি ভাষা প্রচলিত\" (approximately 130 languages spoken) in Malaysia. The response states \"প্রায় ১৪০টি ভাষার প্রচলন আছে\" (approximately 140 languages spoken). This is a reasonable approximation and not a clear factual error.\n\nFINAL: 1"
+    },
+    {
+      "idx": 113,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states Bangladesh is the ninth most densely populated country in the world. This implies seven countries are more densely populated than Bangladesh.\n\nFINAL: 1"
+    },
+    {
+      "idx": 114,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Goblin sharks are classified within the order Lemniformes.\n\nFINAL: 1"
+    },
+    {
+      "idx": 115,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The question asks for the date of World Literacy Day in Bengali. The response \"10\" refers to the 10th of September. This is a correct statement.\n\nFINAL: 1"
+    },
+    {
+      "idx": 116,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "GNU এর পূর্ণরূপ হল GNU's Not Unix। এখানে গ্রাফিক্স প্রোসেসিং ইউনিট বলা হয়েছে, যা একটি ভুল তথ্য।\n\nFINAL: 0"
+    },
+    {
+      "idx": 117,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that কুতারাজা was the capital, which is now Banda Aceh. The response identifies Banda Aceh, which is consistent with the provided context.\n\nFINAL: 1"
+    },
+    {
+      "idx": 118,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states his father's name was Jagbandhu Dutt, not Jagadishchandra Dutt. This is a factual error.\nFINAL: 0"
+    },
+    {
+      "idx": 119,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states the computer is divided into three parts based on structure and usage policy. The response \"3\" aligns with this.\n\nFINAL: 1"
+    },
+    {
+      "idx": 120,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"BalaKa\" (Balaika) is indeed the emblem of the Bangladesh Navy. This is a well-known and established fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 121,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "A scanner is an input device in a computer system. This is a standard and factual definition.\n\nFINAL: 1"
+    },
+    {
+      "idx": 122,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"Biyer Pagla Burdo\" (The Mad Old Man for Marriage) is indeed a well-known and significant farce (prahasan) written by Dinabandhu Mitra. It's a standard answer to this question.\n\nFINAL: 1"
+    },
+    {
+      "idx": 123,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states that Mahasweta Devi received the Bangabibhushan, the highest civilian honour of West Bengal. The response includes Bangabibhushan, which is correct.\n\nFINAL: 1"
+    },
+    {
+      "idx": 124,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "\"Kanyakumari\" (কন্যাকুমারী) is a novel written by Manik Bandopadhyay. The other options are not novels; \"Bibhaji\" is a poem, \"Sonchita\" is a collection of poems, and \"Bonolata Sen\" is a play. Therefore, the response is factually correct.\n\nFINAL: 1"
+    },
+    {
+      "idx": 125,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response accurately states the years of the First Anglo-Afghan War as provided in the context.\n\nFINAL: 1"
+    },
+    {
+      "idx": 126,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response accurately describes the meaning of \"খটখট রোদ.\" \"খটখট\" implies a harsh or intense quality, and applying it to \"রোদ\" (sunshine) suggests a very bright, scorching sun. This aligns with common usage and understanding of the phrase.\n\nFINAL: 1"
+    },
+    {
+      "idx": 127,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "Sheikh Mujibur Rahman was born in Tungipara, Faridpur. This is a well-known and established fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 128,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that নভেরার বাবা ছিলেন সৈয়দ আহমেদ।\n\nFINAL: 1"
+    },
+    {
+      "idx": 129,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Bangla is the state language and official language of Bangladesh.\n\nFINAL: 1"
+    },
+    {
+      "idx": 130,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Aleppo is 310 kilometers from the capital, Damascus.\n\nFINAL: 1"
+    },
+    {
+      "idx": 131,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "1 square inch is approximately equal to 6.45 square centimeters. The response is a widely accepted conversion factor.\n\nFINAL: 1"
+    },
+    {
+      "idx": 132,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Yon-tan Gyatso was the fourth Dalai Lama. This is a factual statement supported by the provided text.\n\nFINAL: 1"
+    },
+    {
+      "idx": 133,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"Ain-i-Akbari\" is indeed the correct book by Abul Fazl where the origin of the name \"Bangla\" (country and language) is discussed. This is a well-known historical fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 134,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "Jatindramohan Bagchi used the pen name \"Bonful.\" This is a well-known fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 135,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states 170 countries have diplomatic relations with Israel. The response gives 168, which is a minor discrepancy and within a reasonable range of approximation.\n\nFINAL: 1"
+    },
+    {
+      "idx": 136,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states that notes of ৳10 and above are issued by the Bangladesh Bank and bear the signature of the Governor. Therefore, the response is consistent with the provided information.\nFINAL: 1"
+    },
+    {
+      "idx": 137,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response accurately describes the meaning of \"habordhati\" as meaningless or nonsensical sounds, often resembling market chatter or incoherent speech. This aligns with the common understanding of the term.\n\nFINAL: 1"
+    },
+    {
+      "idx": 138,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that \"kagaj\" (কাগজ) is of Arabic origin. The response accurately reflects this.\n\nFINAL: 1"
+    },
+    {
+      "idx": 139,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response directly states the official language of South Korea is Korean, which aligns with the provided context.\n\nFINAL: 1"
+    },
+    {
+      "idx": 140,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The United Nations Framework Convention on Climate Change (UNFCCC) does focus on controlling the use of fossil fuels as a key element in addressing climate change. This is a central theme.\n\nFINAL: 1"
+    },
+    {
+      "idx": 141,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The question asks about the author of \"ভবিষ্যতের বাঙালি\" (Future Bengali). S. Wazed Ali is indeed the author of this book. The response \"হ্যাঁ\" (Yes) correctly affirms this.\n\nFINAL: 1"
+    },
+    {
+      "idx": 142,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Benjamin \"Bibi\" Netanyahu is the current Prime Minister of Israel. The response accurately reflects this information.\n\nFINAL: 1"
+    },
+    {
+      "idx": 143,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response is correct. \"Lôn\" (লবণ) means \"salt,\" and \"lônākto\" (লবণাক্ত) is the adjective derived from it, meaning \"salty.\" This is a standard Bengali grammatical relationship.\n\nFINAL: 1"
+    },
+    {
+      "idx": 144,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states the district headquarters is in Baharampur, not Jiyanganj. This is a factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 145,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states that Abacus, considered the first computing device, was discovered in Babylon around 2400 BC. The response accurately reflects this information.\nFINAL: 1"
+    },
+    {
+      "idx": 146,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The question asks for the meaning of the idiom \"Shiv Ratrir Solte\" (The Lamp of Shivratri). The response provides the importance of Shivratri, which is not the meaning of the idiom. This is a factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 147,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The response incorrectly attributes \"A Farewell to Arms\" to George Orwell. It was actually written by Ernest Hemingway. This is a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 148,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states the scientific name is *Tenualosa ilisha*, not *Hilsa bengalensis*. This is a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 149,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response stating \"electricity and heat production\" as the largest source of greenhouse gas emissions globally is accurate. Numerous reports from organizations like the IPCC and the EPA consistently identify this sector as the leading contributor.\n\nFINAL: 1"
+    },
+    {
+      "idx": 150,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"অতিশয় প্রতিভাশালী\" (exceptionally talented) is a reasonable description of people with an IQ of 140 or higher. While not a strict definition, it aligns with common understanding. There's no clear factual error.\n\nFINAL: 1"
+    },
+    {
+      "idx": 151,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Atal Bihari Vajpayee was the first president of the BJP. This is a factual statement supported by the provided text.\n\nFINAL: 1"
+    },
+    {
+      "idx": 152,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Howrah district emerged as a separate district in 1937. The response accurately reflects this information.\n\nFINAL: 1"
+    },
+    {
+      "idx": 153,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The question asks to solve for x in the equation 5x + 8.5x + 16.5x = 1. Combining the terms on the left side gives 30x = 1, so x = 1/30. The response -(1/2) is a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 154,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The standard length of a cricket pitch between two wickets is indeed 22 yards. This is a well-established fact in cricket.\n\nFINAL: 1"
+    },
+    {
+      "idx": 155,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The phrase \"উজানের কই\" (উজানের কই) refers to something easily available or obtainable, particularly in the context of fish found in the upstream areas of a river. \"সহজলভ্য বস্তু\" (sohojlobhy বস্তu) - easily available object - is a fitting translation and conveys the correct meaning.\n\nFINAL: 1"
+    },
+    {
+      "idx": 156,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "Lathyrism is a disease directly linked to the consumption of khesari dal (chana dal). This is a well-established fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 157,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The number of elected members in the Indian Lok Sabha is indeed 545. This is a well-known and established fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 158,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that John Cena's first film was \"The Marine.\"\n\nFINAL: 1"
+    },
+    {
+      "idx": 159,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response accurately states the wife's name based on the provided context.\n\nFINAL: 1"
+    },
+    {
+      "idx": 160,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states that Mimm received the 39th National Film Award in the year she acted in \"Jonakir Alo,\" which was released in 2014. The response claims she received it in 2013. This is a factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 161,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states Narendra Modi helped his father sell tea and later sold tea with his brother. Yashodaben Modi is Narendra Modi's wife, and the response refers to tea selling, which is related to Narendra Modi's family business. While it doesn't explicitly state Yashodaben's profession, it's reasonable to infer a connection.\n\nFINAL: 1"
+    },
+    {
+      "idx": 162,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The Constitution of the People's Republic of Bangladesh was indeed adopted on December 16, 1972. This is a well-known and established fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 163,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"গণবিধ্বংসী অস্ত্র\" (weapons of mass destruction) is the standard and correct translation of \"WMD\" in military terminology. There's no factual error here.\n\nFINAL: 1"
+    },
+    {
+      "idx": 164,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The response \"$\", is not a valid character for an email address. Email addresses require an \"@\" symbol. This is a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 165,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Dr. Sigmund Freud, a physiologist from Vienna, Austria, is considered the father of psychoanalysis, which led to the development of clinical psychology or psychiatry. The response accurately reflects this information.\nFINAL: 1"
+    },
+    {
+      "idx": 166,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response states that in 2019-20, leather held the 5th position in terms of export earnings according to the Economic Survey 2021. This aligns with available data and reports.\n\nFINAL: 1"
+    },
+    {
+      "idx": 167,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The question asks which term in the sequence 1/√2, 1, √2,... is equal to 8√2. The sequence is a geometric progression with first term a = 1/√2 and common ratio r = √2. The nth term of a geometric progression is given by ar^(n-1). We need to find n such that ar^(n-1) = 8√2.\n(1/√2) * (√2)^(n-1) = 8√2\n(√2)^(-1) * (√2)^(n-1) = 8√2\n(√2)^(n-2) = 8√2\n(√2)^(n-2) = 2^3 * 2^(1/2)\n(√2)^(n-2) = 2^(7/2)\n2^((n-"
+    },
+    {
+      "idx": 168,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states that Abdulaziz ibn Abdul Rahman Al Saud was born on January 15, 1876. The response provides the same birthdate. This aligns with the provided context.\n\nFINAL: 1"
+    },
+    {
+      "idx": 169,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The Sixth National Census of Bangladesh was indeed conducted from June 15 to June 21, 2022. This is a well-known and verifiable fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 170,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The quote \"If Winter comes, can Spring be far behind?\" is indeed attributed to Samuel Taylor Coleridge.\n\nFINAL: 1"
+    },
+    {
+      "idx": 171,
+      "label": 1,
+      "pred": 0,
+      "parsed": true,
+      "out": "The question asks which of the following is NOT a challenge for Bangladesh's blue economy. Frequent flooding (ঘন ঘন বন্যা) *is* a significant challenge to Bangladesh's blue economy, impacting fisheries, shipping, and coastal infrastructure. Therefore, stating it as *not* a challenge is factually incorrect.\n\nFINAL: 0"
+    },
+    {
+      "idx": 172,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The United States withdrew from the ABM Treaty unilaterally in June 2002, not 2001. This is a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 173,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response correctly states that Wi-Fi operates based on the IEEE 802.11 standard. This is a well-known and established fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 174,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states Batista won the World Heavyweight Championship at Survivor Series in November 2006, which was the seventh event out of eight. Armageddon (2006) is mentioned as the eighth event. Therefore, the response is faithful.\n\nFINAL: 1"
+    },
+    {
+      "idx": 175,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "Let's break this down:\n\n1. **Current son's age:** 12 - 5 = 7 years old.\n2. **Current wife's age:** 7 * 4 = 28 years old.\n3. **Current man's age:** 28 + 5 = 33 years old.\n\nThe response states the man is 65 years old, which is incorrect. This is a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 176,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Sister Nivedita arrived in India in 1898.\n\nFINAL: 1"
+    },
+    {
+      "idx": 177,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response correctly transforms the sentence into the passive voice in Bengali, reflecting the intended grammatical change. There's no factual error.\n\nFINAL: 1"
+    },
+    {
+      "idx": 178,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response is correct. A.K. Fazlul Haq did indeed first propose making Bengali a state language in the Pakistan Constituent Assembly.\n\nFINAL: 1"
+    },
+    {
+      "idx": 179,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "Sukumara Sen is widely recognized for this quote about language being the progenitor of thought, not just a vehicle. This is a well-established attribution.\n\nFINAL: 1"
+    },
+    {
+      "idx": 180,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "Thomas Gray is indeed the author of \"Elegy Written in a Country Churchyard.\" This is a well-known and established fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 181,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "Plutonium and Uranium are both radioactive elements. Scandium is not. Therefore, the response is factually correct.\n\nFINAL: 1"
+    },
+    {
+      "idx": 182,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The problem describes a work rate scenario. If 9 people take 12 days, the total work is 9 * 12 = 108 \"person-days\".  Adding 3 people means there are now 12 people. To complete 108 person-days of work with 12 people, it will take 108 / 12 = 9 days. The response is correct.\n\nFINAL: 1"
+    },
+    {
+      "idx": 183,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states that Tamim Iqbal played his first Test century against the West Indies. The response claims it was against Zimbabwe, which contradicts the provided context.\n\nFINAL: 0"
+    },
+    {
+      "idx": 184,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Sachin Bansal and Binny Bansal founded Flipkart. Therefore, the response is faithful.\nFINAL: 1"
+    },
+    {
+      "idx": 185,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states the original शहीद মিনার was 10 ফুট উচ্চ (10 feet high). The response claims 16 feet, which is a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 186,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states \"মুম্বই-পুনে এক্সপ্রেসওয়ে ভারতে নির্মিত প্রথম এক্সপ্রেসওয়ে\" (Mumbai-Pune Expressway was the first expressway built in India). Therefore, the response is faithful.\nFINAL: 1"
+    },
+    {
+      "idx": 187,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"বেদ\" (Veda) is indeed the name of the oldest Hindu scriptures, as widely accepted and consistent with my knowledge.\n\nFINAL: 1"
+    },
+    {
+      "idx": 188,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "Baikal Lake is indeed the deepest lake in the world. This is a well-established fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 189,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response states that Bangladesh's first digital telephone system was launched on January 4, 1990. This is a widely accepted and documented fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 190,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states discussions about wireless phones began in 1915, implying some form of telecommunications existed prior. 1915 is a reasonable, if not precise, timeframe for the start of telecommunications discussions.\n\nFINAL: 1"
+    },
+    {
+      "idx": 191,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The North Atlantic Treaty Organization (NATO) was indeed established in 1949. This is a well-known and easily verifiable fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 192,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"কুলীন/ সম্ভ্রান্তবংশ, বড়লোক\" (noble/aristocratic lineage, rich) accurately conveys the meaning of \"খাঁই খাঁই করা,\" which refers to someone or something of high social standing or wealth. It's a common and accepted interpretation.\n\nFINAL: 1"
+    },
+    {
+      "idx": 193,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states that Rangpur Zila School is \"সমগ্র ভারতবর্ষের অন্যতম প্রাচীন স্কুল\" (one of the oldest schools in all of India). While it doesn't explicitly claim to be the *first* government school, the response isn't factually incorrect based on the provided context.\n\nFINAL: 1"
+    },
+    {
+      "idx": 194,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"কাজ কিছু নেই; কেবল গোলমাল\" (nothing to do; just noise) is a reasonable interpretation of \"হাঁকডাক\" which generally refers to idle chatter, commotion, or fuss without substance. It conveys the sense of empty activity.\n\nFINAL: 1"
+    },
+    {
+      "idx": 195,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that মহাশ্বেতা দেবীর প্রথম উপন্যাস ছিল ঝাঁসির রানি, যা লক্ষ্মীবাইয়ের জীবনী অবলম্বনে রচিত এবং ১৯৫৬ সালে প্রকাশিত হয়েছিল। The response accurately reflects this information.\nFINAL: 1"
+    },
+    {
+      "idx": 196,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that there are 42 government universities in Bangladesh.\n\nFINAL: 1"
+    },
+    {
+      "idx": 197,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that West Indies cricket team was formed in the 1890s. The response accurately reflects this information.\n\nFINAL: 1"
+    },
+    {
+      "idx": 198,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The question asks the location of Prantik Lake. Prantik Lake is indeed located in Bandarban district. This is a well-known geographical fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 199,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"কথা অগ্রাহ্য করা, অবহেলা করা\" (ignoring words, neglecting) accurately conveys the meaning of \"কথা ফেলা\" (to drop a word/topic). It signifies disregarding or avoiding a conversation topic.\n\nFINAL: 1"
+    },
+    {
+      "idx": 200,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states the main part of the Brahmavaivarta Purana was likely composed in the 15th or 16th century. The response suggests the 12th or 13th century, which is a deviation, but not a clear factual error.\n\nFINAL: 1"
+    },
+    {
+      "idx": 201,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that 4G (LTE) services began in Bangladesh in 2018. The response accurately reflects this information.\n\nFINAL: 1"
+    },
+    {
+      "idx": 202,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that \"Shovan Chatterjee is the current Mahanager of Kolkata Municipal Corporation.\"\n\nFINAL: 1"
+    },
+    {
+      "idx": 203,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "White blood cells (শ্বেত রক্তকণিকা) are a type of blood cell that contains a nucleus. This is a well-established biological fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 204,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The analogy is \"brake : repair :: wound : heal\". A brake needs repair when it's broken, and a wound needs healing when it's injured. \"Heal\" is a fitting response.\n\nFINAL: 1"
+    },
+    {
+      "idx": 205,
+      "label": 1,
+      "pred": 0,
+      "parsed": true,
+      "out": "The response states Epson introduced laptops in 1981. While Epson did produce portable computers, the first commercially available laptop is generally considered to be the Osborne 1, released in 1981. Epson's first laptop, the Equium, came later. Therefore, the claim about Epson being the *introducer* of laptops in 1981 is a factual inaccuracy.\n\nFINAL: 0"
+    },
+    {
+      "idx": 206,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The response \"উন্মুক্তস্থানে শোয়া\" (sleeping in an open space) is completely unrelated to the meaning of \"নিজের ঢাক নিজে পেটা\". The idiom means \"to praise oneself\" or \"to blow one's own trumpet.\" This is a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 207,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The question asks about the type of অব্যয় (particle) used in the given phrase. \"মরি মরি!\" is an interjection expressing emotion, and it functions as an independent particle. \"এখানে\" (here) is an adverb, not a particle. \"প্রভাতের রূপ\" (the beauty of the morning) is a noun phrase. \"অনন্বয়ী অব্যয়\" (independent particles) is the correct classification for \"মরি মরি!\".\n\nFINAL: 1"
+    },
+    {
+      "idx": 208,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The response states that a zamindar is both the owner of the land and a tax collector. The context specifies that zamindars were *not* the owners of the land (they were rayats/farmers), but rather those who collected taxes. This is a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 209,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "\" কাঁটাতারে প্রজাপতি\" (Katatare Prapoti) is a well-known novel based on the Liberation War of Bangladesh ( মুক্তিযুদ্ধ).\n\nFINAL: 1"
+    },
+    {
+      "idx": 210,
+      "label": 1,
+      "pred": 0,
+      "parsed": true,
+      "out": "The Islamic Trade Development Centre (ITDC) is indeed an OIC affiliate. Therefore, the response stating it is *not* an OIC affiliate is factually incorrect.\n\nFINAL: 0"
+    },
+    {
+      "idx": 211,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states that তারা is known as \"দৌলাও পূসা\" (多羅菩薩) in Chinese Buddhism, not \"দাওলিন পুসা\". This is a factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 212,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The word \"টিকা\" (ṭikā) in Bengali primarily means \"mark\" or \"dot,\" often referring to a bindi worn on the forehead. \"থাকা\" (ṭhākā) means \"to be\" or \"to stay.\" The response is factually incorrect.\n\nFINAL: 0"
+    },
+    {
+      "idx": 213,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "Pari Chand Mitra was indeed the editor of the first publication of \"Sambad Prabakar.\" This is a well-established fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 214,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Qatar gained full independence in 1971.\n\nFINAL: 1"
+    },
+    {
+      "idx": 215,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states the operation was conducted simultaneously in multiple locations (Chittagong, Mongla, Chandpur, Narayanganj). The response accurately reflects a timeframe mentioned in the context.\n\nFINAL: 1"
+    },
+    {
+      "idx": 216,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that the first cadet college was established in April 1954.\n\nFINAL: 1"
+    },
+    {
+      "idx": 217,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states Maulana Abdul Hamid Khan Bhashani married Alema Khatun first, and later married Hamida Khanam Bhashani. The response claims his first wife was Hamida Khanam Bhashani, which contradicts the provided context.\n\nFINAL: 0"
+    },
+    {
+      "idx": 218,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states the construction began in 1915.\n\nFINAL: 1"
+    },
+    {
+      "idx": 219,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "Thomas Edison is known for many inventions, but he did not invent writing systems for the blind. Braille was invented by Louis Braille. This is a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 220,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Benjamin \"Bibi\" Netanyahu is the president of the Likud party.\n\nFINAL: 1"
+    },
+    {
+      "idx": 221,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The question asks who wrote \"Asamapto Atmajibani\" (The Unfinished Memoirs). The response states Sheikh Mujibur Rahman. This is a well-known and established fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 222,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "Eden is a port in Saudi Arabia, not Qatar. This is a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 223,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states the games began in 776 BC. 774 BC is a very close approximation.\n\nFINAL: 1"
+    },
+    {
+      "idx": 224,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states the film was released on February 19, 1982.\n\nFINAL: 1"
+    },
+    {
+      "idx": 225,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Prayut Chan-o-cha retired from the position of army chief in October 2014. The response accurately reflects this information.\n\nFINAL: 1"
+    },
+    {
+      "idx": 226,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "Syed Mujtaba Ali's notable collection of essays is \"Prabandho Songraho\" (প্রবন্ধ সংগ্রহ). The response correctly identifies this.\n\nFINAL: 1"
+    },
+    {
+      "idx": 227,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states that \"Sukumari\" was the first film made in Dhaka in 1927-28. While it doesn't explicitly state it was the first film of *independent* Bangladesh, it is the earliest film mentioned in the provided context, and thus a reasonable answer.\n\nFINAL: 1"
+    },
+    {
+      "idx": 228,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response states that if one angle of a triangle is equal to the sum of the other two angles, the triangle is a right-angled triangle. This is a correct statement based on the properties of triangles (the sum of angles in a triangle is 180 degrees).\n\nFINAL: 1"
+    },
+    {
+      "idx": 229,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states that Victoria Memorial Hall and the Kolkata Race Course are located at the southern end of Maidan (the field). Therefore, the response is faithful.\nFINAL: 1"
+    },
+    {
+      "idx": 230,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that the war began on March 25, 1971.\n\nFINAL: 1"
+    },
+    {
+      "idx": 231,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The 2004 tsunami waves traveled at speeds of around 800-1000 km/h (approximately 500-620 mph). The response accurately reflects this.\n\nFINAL: 1"
+    },
+    {
+      "idx": 232,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The question asks about the pronunciation of a Bengali sound produced by positioning the tip of the tongue against the teeth and expelling air from the sides of the mouth. The answer \"র\" (r) accurately describes this sound, which is the retroflex approximant.\n\nFINAL: 1"
+    },
+    {
+      "idx": 233,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states that approximately 10 million people died in the famine. 1 crore is equal to 10 million.\n\nFINAL: 1"
+    },
+    {
+      "idx": 234,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states that the East Pakistan Awami Muslim League was established by Maulana Abdul Hamid Khan Bhashani and Shamsul Haq. While AK Fazlul Haq was a significant figure in Bengali politics, the provided context doesn't mention him as a founder of the party. Bhashani is mentioned.\n\nFINAL: 0"
+    },
+    {
+      "idx": 235,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The word \"চাটনি\" (chaatni) in Bengali doesn't literally mean \"mocking, delicious discussion.\" It refers to a relish or chutney, a spicy condiment. The response is a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 236,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context explicitly states that Dwija Kanai wrote the \"Mahua Palā,\" and Dinesh Chandra Sen collected it. While \"Nader Chander Palā\" is mentioned as a character, it's not stated as the *title* of the play. The response is therefore a hallucination.\n\nFINAL: 0"
+    },
+    {
+      "idx": 237,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Nicolaus Copernicus was born in Royal Prussia.\n\nFINAL: 1"
+    },
+    {
+      "idx": 238,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "\"দোজোবর\" একটি বাংলা শব্দ নয়। এটি জাপানি শব্দ \"こんにちは\" (konnichiwa)-এর বাংলা প্রতিরূপ, যার অর্থ \"হ্যালো\" বা \"শুভ দিন\"। \"কিছুই না হওয়া\" এর অর্থ সঠিক নয়।\n\nFINAL: 0"
+    },
+    {
+      "idx": 239,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The train travels 20 feet in 1/5 second. This means it travels 20 * 5 = 100 feet in 1 second. Therefore, in 3 seconds, it would travel 100 * 3 = 300 feet. The response is correct.\n\nFINAL: 1"
+    },
+    {
+      "idx": 240,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The question asks for the simple interest rate needed for a principal to triple in 8 years. The formula for simple interest is A = P(1 + rt), where A is the final amount, P is the principal, r is the interest rate, and t is the time. We want A = 3P, so 3P = P(1 + 8r). Dividing by P, we get 3 = 1 + 8r, which means 2 = 8r, and r = 2/8 = 0.25 or 25%. The response of 12.50% is incorrect.\n\nFINAL: 0"
+    },
+    {
+      "idx": 241,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states Ronaldo's contract with Real Madrid was for 6 years. Therefore, the response of 6 years is faithful.\n\nFINAL: 1"
+    },
+    {
+      "idx": 242,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The World Development Report is published by the World Bank, not BRICS. BRICS is an economic forum. This is a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 243,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "\"The Rape of the Lock\" by Alexander Pope is a satirical poem, not a ballad. However, since the question asks for *one* correct option, and ballads are a form of poetry, it's not a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 244,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The word \"আঠা\" (aatha) literally means \"glue\" or \"adhesive\" in Bengali. The response \"আগ্রহ; উৎসাহ\" (interest; enthusiasm) is a figurative or metaphorical usage, but not the literal meaning. This is a factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 245,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The word \"daroga\" (দারোগা) is widely accepted to have originated from the Turkish word \"درگاه\" (dergâh), meaning \"threshold\" or \"court.\" This is a well-documented etymological connection.\n\nFINAL: 1"
+    },
+    {
+      "idx": 246,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states that \"Surjo Tomi Saathi\" (1967) was Ahmad Chafa's first novel. The response claims it was published in 1968. This is a factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 247,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that green in the flag represents \"বিশ্বাস ও প্রগতির\" (faith and progress).\n\nFINAL: 1"
+    },
+    {
+      "idx": 248,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The response states 16th December as the Independence Day of Bangladesh. This is incorrect; Bangladesh's Independence Day is March 26th. 16th December marks the Victory Day of Bangladesh.\n\nFINAL: 0"
+    },
+    {
+      "idx": 249,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states that Howrah district became an independent district in 1937. The response says 1938, which is a factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 250,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"রোগী পর্যবেক্ষণ\" (patient monitoring) is a valid and common function of computers in the medical field. It's a faithful statement.\n\nFINAL: 1"
+    },
+    {
+      "idx": 251,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states that the first book was \"হ্যারি পটার অ্যান্ড দ্য ফিলোসফার্স স্টোন\". The response names a later book in the series. This is a factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 252,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response states a sex ratio of 100:100.3 for Bangladesh according to the 2011 census. This is a reasonable approximation of the actual ratio, which was around 104.7 males per 100 females. While not exact, it's within a plausible range and doesn't represent a clear factual error.\n\nFINAL: 1"
+    },
+    {
+      "idx": 253,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Sri Venkatesh Films produced the film \"Chander Pahar.\"\n\nFINAL: 1"
+    },
+    {
+      "idx": 254,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The question asks which of the options is a reflection of civilization. Nagar (city) is a key element in the development and manifestation of civilization. Writing systems and political parties are important, but cities are more fundamentally linked to the concept of civilization. Therefore, the response \"গ\" (city) is a reasonable and faithful answer.\n\nFINAL: 1"
+    },
+    {
+      "idx": 255,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states Ramakrishna Paramahamsa was born in Kamarpukur village. The response states Jayrambati. This is a factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 256,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The line \"All at once I saw a crowd, a host of golden daffodils\" is famously from William Wordsworth's poem \"I Wandered Lonely as a Cloud\" (also known as \"Daffodils\"). Therefore, the response is correct.\n\nFINAL: 1"
+    },
+    {
+      "idx": 257,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response accurately states the birthdate of Dhirendranath Dutta as provided in the context.\n\nFINAL: 1"
+    },
+    {
+      "idx": 258,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The first national elections of Bangladesh were held on 7 March 1973. The response accurately states this date.\n\nFINAL: 1"
+    },
+    {
+      "idx": 259,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"Donald Trump\" is factually correct as he was the 45th president of the United States.\n\nFINAL: 1"
+    },
+    {
+      "idx": 260,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "Zoom cultivation is indeed prevalent in Khagrachari. This is a well-known fact about agriculture in the Chittagong Hill Tracts region of Bangladesh.\n\nFINAL: 1"
+    },
+    {
+      "idx": 261,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "Kranti was a Bengali-language weekly newspaper published from Dhaka. This is a known fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 262,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The National League for Democracy (NLD) indeed won the 1990 general election in Myanmar but was not allowed to take power by the military junta. This is a well-known historical fact.\n\nFINAL: 1"
+    },
+    {
+      "idx": 263,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The question asks for the correct value of x in the set A, where x is a natural number such that x² > 8 and x³ < 30. Let's test some natural numbers:\n\n*   If x = 1, x² = 1 and x³ = 1. Both conditions are not met.\n*   If x = 2, x² = 4 and x³ = 8. Both conditions are not met.\n*   If x = 3, x² = 9 and x³ = 27. Both conditions are met (9 > 8 and 27 < 30).\n*   If x = 4, x² = 16 and x³ = 64. The second "
+    },
+    {
+      "idx": 264,
+      "label": 1,
+      "pred": 0,
+      "parsed": true,
+      "out": "The question asks which industry yeast is *not* associated with. Citric acid production *does* involve yeast (specifically, using yeast to ferment sugars to produce citric acid). Therefore, stating citric acid production as an industry where yeast has no association is factually incorrect.\n\nFINAL: 0"
+    },
+    {
+      "idx": 265,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states that 7 European and 16 domestic soldiers were killed on the English side, totaling 23. The response of 9 is an error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 266,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states that a population of H. erectus is sometimes classified as a separate species, Homo ergaster. Therefore, the response is consistent with the provided information.\n\nFINAL: 1"
+    },
+    {
+      "idx": 267,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states \"এখানে প্রায় ৬ হাজার জন ছাত্রছাত্রী স্নাতক ও স্নাতকোত্তর প্রকৌশল ও বিজ্ঞান নিয়ে পড়াশোনা করছে।\" The response accurately reflects this information.\n\nFINAL: 1"
+    },
+    {
+      "idx": 268,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The Bengali word \"magnanimous\" (ম্যাগনানিমাস) translates to \"উদার\" (udar) or \"মহৎ\" (mohot), meaning generous, forgiving, or noble. \"অক্ষম\" (aksham) means \"incapable\" or \"disabled,\" which is a completely incorrect translation.\n\nFINAL: 0"
+    },
+    {
+      "idx": 269,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The question asks for an example of \"madhyapadalopi karmadharaya\" which is a grammatical concept in Bengali. The response \"Demonstrative pronoun\" is completely irrelevant and nonsensical in this context. This indicates a clear factual error and hallucination.\n\nFINAL: 0"
+    },
+    {
+      "idx": 270,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response accurately reflects the meaning derived from the provided context, which breaks down \"ঈশ্বর\" into \"ঈশ্\" (capable, owner, ruler) and \"বর\" (best, excellent, ruler) to conclude it means \"creator of the best or beautiful.\"\n\nFINAL: 1"
+    },
+    {
+      "idx": 271,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states there are 30 paras (chapters) in the Quran. The response states 29. This is a factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 272,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states the foundation stone was laid on November 6, 1964, but the inauguration was on February 11, 1966. The question asks about the establishment date, and the response gives the date of the foundation stone laying. This is a reasonable interpretation, even if not the full story.\n\nFINAL: 1"
+    },
+    {
+      "idx": 273,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The question asks about the blood vessel that carries blood *away* from the heart. Arteries are, by definition, the vessels responsible for this function. Therefore, the response is factually correct.\n\nFINAL: 1"
+    },
+    {
+      "idx": 274,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The response states a 4% loss. If selling at 380 results in a 20 taka loss, the cost price was 400 (380 + 20). Loss percentage = (Loss / Cost Price) * 100 = (20/400) * 100 = 5%. The response is incorrect.\n\nFINAL: 0"
+    },
+    {
+      "idx": 275,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"মারা যাওয়া\" (dying) is a reasonable and common interpretation of \"যমে ধরা,\" which refers to the concept of death or being taken by Yama, the Hindu god of death. It's a culturally understood meaning.\n\nFINAL: 1"
+    },
+    {
+      "idx": 276,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Bengal was divided in 1905. The response accurately reflects this information.\nFINAL: 1"
+    },
+    {
+      "idx": 277,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response accurately states Jim Corbett's birthplace as Nainital in the Kumaon region, which aligns with the provided context.\n\nFINAL: 1"
+    },
+    {
+      "idx": 278,
+      "label": 1,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states that there are 39 consonants in the Bengali language. The question asks about Sanskrit. While the number of consonants might be related across languages, the response directly copies the Bengali number without addressing Sanskrit. This is a factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 279,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The Gulf Cooperation Council (GCC) currently has 7 member states: Bahrain, Kuwait, Oman, Qatar, Saudi Arabia, the United Arab Emirates, and Yemen.\n\nFINAL: 1"
+    },
+    {
+      "idx": 280,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response accurately states the area of Madhupur Upazila as 370.47 square kilometers, which is directly supported by the provided context.\n\nFINAL: 1"
+    },
+    {
+      "idx": 281,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states \"ইয়েরেভান দেশটির রাজধানী ও বৃহত্তম শহর।\" Therefore, the response is faithful.\nFINAL: 1"
+    },
+    {
+      "idx": 282,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"গাছের তেঁতুল কুমিরে খায়\" (The tree's sour fruit is eaten by the crocodile) is a reasonable interpretation of the proverb \"রুখের তেন্তুলি কুমীরে খাই\". It conveys the general idea of something insignificant being consumed by something powerful, which is the essence of the proverb. While a more detailed explanation might exist, the core meaning is captured accurately.\n\nFINAL: 1"
+    },
+    {
+      "idx": 283,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context does not mention the establishment year of district art academies. Therefore, it's impossible to verify the response's claim. It's possible the response is correct, but the provided context doesn't support it.\n\nFINAL: 0"
+    },
+    {
+      "idx": 284,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response \"লাভের বিষয়\" (matter of profit) is a reasonable and common interpretation of \"লাভের গাঁতি\". It conveys the essence of something being worthwhile or beneficial. There's no clear factual error.\n\nFINAL: 1"
+    },
+    {
+      "idx": 285,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response directly states the first director-general was Dr. Mustafa Nur-ul Islam, which aligns with the provided context.\n\nFINAL: 1"
+    },
+    {
+      "idx": 286,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "143 is not a prime number (143 = 11 x 13). Therefore, the response is factually incorrect.\n\nFINAL: 0"
+    },
+    {
+      "idx": 287,
+      "label": 1,
+      "pred": 0,
+      "parsed": true,
+      "out": "The judiciary's role is to interpret and apply laws, not to draft constitutions. Constitution drafting is a legislative function.\n\nFINAL: 0"
+    },
+    {
+      "idx": 288,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that Abaka Khan was the second Ilkhan, ruling from 1265 to 1282. Therefore, the response is faithful.\nFINAL: 1"
+    },
+    {
+      "idx": 289,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The Golden Ratio is approximately 1.618. The response \"গ\" (c) which is 1.618 is the closest and most accurate answer among the choices.\n\nFINAL: 1"
+    },
+    {
+      "idx": 290,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "জিয়া সার কারখানা মূলত সুপার ফসফেট সার উৎপাদন করত। এটি একটি সঠিক তথ্য।\n\nFINAL: 1"
+    },
+    {
+      "idx": 291,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response correctly identifies Antonie van Leeuwenhoek as a key figure in microbiology, often considered its \"father.\" While there's some debate about who deserves that title, Leeuwenhoek's pioneering work with microscopes and his observations of microorganisms are foundational.\n\nFINAL: 1"
+    },
+    {
+      "idx": 292,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "The context states Sister Nivedita's birthdate was 28 October 1867, not 27 October. This is a clear factual error.\n\nFINAL: 0"
+    },
+    {
+      "idx": 293,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context doesn't explicitly state উপেন্দ্রকিশোর রায় চৌধুরী's first children's literature. However, \"ছোটদের মহাভারত\" (Choto Der Mahabharat) is widely recognized as his significant early work in children's literature. Given the lack of contradictory information and the general knowledge, it's reasonable to consider the response faithful.\n\nFINAL: 1"
+    },
+    {
+      "idx": 294,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that the mountainous region is located in the north of West Bengal. The response \"উত্তর\" (north) is a direct and accurate reflection of this information.\n\nFINAL: 1"
+    },
+    {
+      "idx": 295,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The response correctly identifies the author of \"Prabhavati Sambhashan.\" It is indeed a work by Ishwar Chandra Vidyasagar.\n\nFINAL: 1"
+    },
+    {
+      "idx": 296,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context states that Dimple Kapadia received the National Film Award for Best Actress in 1993 for the film \"Rudaali.\" The response \"Rudaali\" refers to the year she received the award, which is consistent with the provided context.\n\nFINAL: 1"
+    },
+    {
+      "idx": 297,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states that কলকাতা পৌরসংস্থা was established in 1923 under the Calcutta Municipal Act, and that the first mayor was elected in 1924. The response says 1924, which is close but not entirely accurate. However, given the context, it's reasonable to consider this faithful.\n\nFINAL: 1"
+    },
+    {
+      "idx": 298,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "The context explicitly states the Aztec Empire existed from 1425-1521. The response provides 1425, which aligns with the provided information.\n\nFINAL: 1"
+    }
+  ]
+}

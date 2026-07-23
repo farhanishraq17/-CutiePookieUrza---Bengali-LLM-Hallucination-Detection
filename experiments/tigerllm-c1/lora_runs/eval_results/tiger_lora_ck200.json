@@ -1,0 +1,2158 @@
+{
+  "tag": "tiger-lora-ck200",
+  "model": "/scratch/general/nfs1/u1592009/TimeWarp/FineTune_ICT_FEST/lora_runs/tiger9b_c1_merged_ckpt200",
+  "n": 299,
+  "overall": {
+    "n": 299,
+    "macro_f1": 0.6413953250995204,
+    "accuracy": 0.68561872909699,
+    "per_class": {
+      "0": {
+        "precision": 0.8620689655172413,
+        "recall": 0.36764705882352944,
+        "f1": 0.5154639175257733,
+        "support": 136
+      },
+      "1": {
+        "precision": 0.6431535269709544,
+        "recall": 0.950920245398773,
+        "f1": 0.7673267326732673,
+        "support": 163
+      }
+    }
+  },
+  "closed_book": {
+    "n": 167,
+    "macro_f1": 0.5946133394983238,
+    "accuracy": 0.6227544910179641,
+    "per_class": {
+      "0": {
+        "precision": 0.8571428571428571,
+        "recall": 0.3409090909090909,
+        "f1": 0.4878048780487805,
+        "support": 88
+      },
+      "1": {
+        "precision": 0.5606060606060606,
+        "recall": 0.9367088607594937,
+        "f1": 0.7014218009478672,
+        "support": 79
+      }
+    }
+  },
+  "grounded": {
+    "n": 132,
+    "macro_f1": 0.7013792600160549,
+    "accuracy": 0.7651515151515151,
+    "per_class": {
+      "0": {
+        "precision": 0.8695652173913043,
+        "recall": 0.4166666666666667,
+        "f1": 0.5633802816901409,
+        "support": 48
+      },
+      "1": {
+        "precision": 0.7431192660550459,
+        "recall": 0.9642857142857143,
+        "f1": 0.8393782383419689,
+        "support": 84
+      }
+    }
+  },
+  "parse_fallbacks": 0,
+  "predictions": [
+    {
+      "idx": 0,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 1,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 2,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 3,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 4,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 5,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 6,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 7,
+      "label": 1,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 8,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 9,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 10,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 11,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 12,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 13,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 14,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 15,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 16,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 17,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 18,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 19,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 20,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 21,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 22,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 23,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 24,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 25,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 26,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 27,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 28,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 29,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 30,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 31,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 32,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 33,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 34,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 35,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 36,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 37,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 38,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 39,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 40,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 41,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 42,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 43,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 44,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 45,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 46,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 47,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 48,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 49,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 50,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 51,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 52,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 53,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 54,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 55,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 56,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 57,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 58,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 59,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 60,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 61,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 62,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 63,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 64,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 65,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 66,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 67,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 68,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 69,
+      "label": 1,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 70,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 71,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 72,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 73,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 74,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 75,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 76,
+      "label": 1,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 77,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 78,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 79,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 80,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 81,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 82,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 83,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 84,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 85,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 86,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 87,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 88,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 89,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 90,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 91,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 92,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 93,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 94,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 95,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 96,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 97,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 98,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 99,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 100,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 101,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 102,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 103,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 104,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 105,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 106,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 107,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 108,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 109,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 110,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 111,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 112,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 113,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 114,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 115,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 116,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 117,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 118,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 119,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 120,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 121,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 122,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 123,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 124,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 125,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 126,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 127,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 128,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 129,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 130,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 131,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 132,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 133,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 134,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 135,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 136,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 137,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 138,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 139,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 140,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 141,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 142,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 143,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 144,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 145,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 146,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 147,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 148,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 149,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 150,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 151,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 152,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 153,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 154,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 155,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 156,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 157,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 158,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 159,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 160,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 161,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 162,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 163,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 164,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 165,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 166,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 167,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 168,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 169,
+      "label": 1,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 170,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 171,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 172,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 173,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 174,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 175,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 176,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 177,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 178,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 179,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 180,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 181,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 182,
+      "label": 1,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 183,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 184,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 185,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 186,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 187,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 188,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 189,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 190,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 191,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 192,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 193,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 194,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 195,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 196,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 197,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 198,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 199,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 200,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 201,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 202,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 203,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 204,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 205,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 206,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 207,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 208,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 209,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 210,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 211,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 212,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 213,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 214,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 215,
+      "label": 1,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 216,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 217,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 218,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 219,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 220,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 221,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 222,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 223,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 224,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 225,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 226,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 227,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 228,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 229,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 230,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 231,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 232,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 233,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 234,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 235,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 236,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 237,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 238,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 239,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 240,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 241,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 242,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 243,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 244,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 245,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 246,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 247,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 248,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 249,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 250,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 251,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 252,
+      "label": 1,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 253,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 254,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 255,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 256,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 257,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 258,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 259,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 260,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 261,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 262,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 263,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 264,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 265,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 266,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 267,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 268,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 269,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 270,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 271,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 272,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 273,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 274,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 275,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 276,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 277,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 278,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 279,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 280,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 281,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 282,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 283,
+      "label": 0,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 284,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 285,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 286,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 287,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 288,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 289,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 290,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 291,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 292,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 293,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 294,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 295,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 296,
+      "label": 1,
+      "pred": 0,
+      "parsed": true,
+      "out": "FINAL: 0"
+    },
+    {
+      "idx": 297,
+      "label": 0,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    },
+    {
+      "idx": 298,
+      "label": 1,
+      "pred": 1,
+      "parsed": true,
+      "out": "FINAL: 1"
+    }
+  ]
+}

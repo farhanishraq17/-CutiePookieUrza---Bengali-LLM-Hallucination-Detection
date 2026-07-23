@@ -1,0 +1,171 @@
+===============================================================================
+ MODELS TO FINE-TUNE — TigerLLM-9B LoRA (Bengali hallucination judge)
+ Competition: অলীকবচন / Bengali LLM Hallucination Detection  (deadline 2026-07-19)
+ Written 2026-07-15. Every fact below was verified against the HF API on that date.
+===============================================================================
+
+-------------------------------------------------------------------------------
+ 1. THE BASE MODEL TO LoRA  ***USE THIS ONE***
+-------------------------------------------------------------------------------
+  md-nishat-008/TigerLLM-9B-it
+  https://huggingface.co/md-nishat-008/TigerLLM-9B-it
+
+  Status   : PUBLIC / NOT GATED  (no HF token, no gate acceptance needed)
+  License  : CC-BY-4.0
+  Paper    : https://arxiv.org/abs/2503.10995
+  Weights  : model-0000{1..5}-of-00005.safetensors
+  Why      : Bengali-native. On our own per-band scoring of the 510 hardest rows,
+             Tiger is the BEST model we have on C1 (culturally-situated
+             Bangladeshi facts): 0.675 vs Qwen-32B 0.588. C1 is the band that
+             decides this competition. Tiger is weak overall (LB 0.801 standalone)
+             but it is the C1 specialist — that is the role we are fine-tuning for.
+
+  >>> DO NOT USE:  md-nishat-008/TigerLLM   (no "-9B-it" suffix)
+      That repo IS GATED and returns 401 Unauthorized. It blocked this workstream
+      for days (see PROGRESS.md 2026-07-11). The "-9B-it" repo above is the same
+      model family, ungated. This is the single most important line in this file.
+
+  Ungated mirrors (fallback only, unverified provenance — prefer the official repo):
+      https://huggingface.co/dipta007/TigerLLM-9B-it
+      https://huggingface.co/diddy2002/TigerLLM-9B-it
+
+-------------------------------------------------------------------------------
+ 2. ARCHITECTURE — READ THIS BEFORE YOU WRITE ANY TRAINING CODE
+-------------------------------------------------------------------------------
+  From the repo's config.json (verified 2026-07-15):
+
+      architectures      : Gemma3ForConditionalGeneration
+      model_type         : gemma3
+      hidden_size        : 3840
+      num_hidden_layers  : 48
+      num_attention_heads: 16
+      num_key_value_heads: 8
+      sliding_window     : 1024
+      torch_dtype        : bfloat16
+      vision tower       : siglip_vision_model (896x896, 27 layers)  <-- multimodal!
+
+  Three consequences, all of which have bitten this project already:
+
+  (a) IT IS GEMMA-3, NOT GEMMA-2. Anything you read that assumes Gemma-2 layer
+      counts or head dims is wrong for this model.
+
+  (b) IT IS bfloat16. bf16 needs CUDA compute capability >= 8.0. Kaggle's T4 is
+      sm75 and CANNOT do bf16; Kaggle's P100 is sm60 and also cannot. Training in
+      plain fp16 makes Gemma-3 numerically unstable (this is the same "T4 dtype
+      wall" that killed our vLLM path). Use Unsloth, which patches Gemma-3 fp16
+      instability specifically — we have already run Gemma-3 via Unsloth on
+      Kaggle T4 successfully. If you have an Ampere+ card (A100 / L4 / RTX
+      3090 / 4090), just train in bf16 and skip the problem entirely.
+
+  (c) IT HAS A VISION TOWER. This is a text-only task. FREEZE OR DROP the SigLIP
+      tower — do not let LoRA target it. It wastes VRAM and adds nothing.
+      Unsloth exposes finetune_vision_layers=False for exactly this.
+
+-------------------------------------------------------------------------------
+ 3. DEPLOYMENT TARGET — GGUF / llama.cpp  (NOT vLLM, NOT AWQ)
+-------------------------------------------------------------------------------
+  mradermacher/TigerLLM-9B-it-GGUF
+  https://huggingface.co/mradermacher/TigerLLM-9B-it-GGUF
+  File we use in production: TigerLLM-9B-it.Q4_K_M.gguf
+
+  (i1/imatrix variants, sometimes better quality at the same size:
+   https://huggingface.co/mradermacher/TigerLLM-9B-it-i1-GGUF )
+
+  *** IMPORTANT — this CONTRADICTS finetune_data/DATA_README.md, deliberately. ***
+  That README says "QLoRA on a Llama-family base (vLLM-servable -> mergeable ->
+  AWQ); Gemma-3 bases hit a T4 dtype wall — avoid for deployment." That advice was
+  correct FOR THE vLLM PATH. It does not apply here, because we are NOT deploying
+  through vLLM. Gemma-3 + T4 + vLLM is dead (bf16 unavailable, fp16 unstable, AWQ
+  needs fp16 activations). Gemma-3 + T4 + llama.cpp WORKS — llama.cpp has its own
+  compute path and sidesteps the dtype wall completely. That is a measured fact,
+  not a hope: TigerLLM-9B GGUF runs on Kaggle 2xT4 today.
+
+  So the pipeline is:
+      LoRA on TigerLLM-9B-it (bf16)
+        -> merge adapter into the base   (ALWAYS merge; serving an unmerged
+                                          adapter costs ~5-10% throughput)
+        -> convert merged fp16/bf16 -> GGUF   (llama.cpp/convert_hf_to_gguf.py)
+        -> quantize to Q4_K_M                 (llama.cpp/llama-quantize)
+        -> serve with llama-server -np 8 --cont-batching
+
+-------------------------------------------------------------------------------
+ 4. THE SPEED FACT THAT MAKES THIS WORTH DOING
+-------------------------------------------------------------------------------
+  Decode on a Q4 model is MEMORY-BANDWIDTH-bound: you read every weight to emit
+  ONE token. Our old scripts called create_chat_completion() in a Python for-loop
+  = batch size 1 = one token per full 5.4GB weight read. That forced us to use a
+  "decisive" prompt (max_tokens=32, no reasoning) to hit our time budget — and
+  the decisive prompt KILLED C1 accuracy. So we were stuck choosing fast OR good.
+
+  llama-server with -np 8 --cont-batching decodes 8 sequences per weight read.
+  Same prompts, same greedy sampling, ~4-6x throughput. That means the fine-tuned
+  Tiger can keep FULL REASONING PROMPTS and still finish 5,000 rows in ~35 min.
+
+  Practical upshot for you: do NOT optimize the fine-tune for short outputs.
+  You are not time-constrained anymore. Optimize for C1 accuracy.
+
+-------------------------------------------------------------------------------
+ 5. SUGGESTED LoRA CONFIG (starting point, not gospel)
+-------------------------------------------------------------------------------
+  Framework : Unsloth (best Gemma-3-on-T4 support) or TRL SFTTrainer
+  Method    : QLoRA 4-bit (fits 9B on a single 16GB card)
+  r         : 16-32        lora_alpha: 32-64        lora_dropout: 0.0-0.05
+  target    : q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj
+  vision    : finetune_vision_layers=False   <-- see 2(c)
+  epochs    : 1-2 (19,996 examples; watch val loss, this set overfits fast)
+  lr        : 1e-4 to 2e-4, cosine, warmup ~5%
+  max_seq   : 1024 is plenty (see DATA_README — these are short closed-book rows)
+
+-------------------------------------------------------------------------------
+ 6. WHAT SUCCESS LOOKS LIKE (and how NOT to fool yourself)
+-------------------------------------------------------------------------------
+  The val split in finetune_data/ is synthetic and shares the generator's biases.
+  A good number there proves almost nothing.
+
+  Validate on REAL labelled data instead:
+    - competition_data/dataset samples.json  (299 organizer-labelled rows)
+    - ask Ishraq for disagreement_dev.json   (510 human-adjudicated hard rows)
+
+  Metric = macro-F1 (that is the competition metric).
+  Baselines to beat, on OUR measurements:
+    - Tiger-9B base, standalone, full test : LB 0.801
+    - Tiger-9B base, C1 band only          : 0.675
+    - Our best ensemble (4-way vote)       : LB 0.885
+  Honest task ceiling is ~0.90-0.92 (~20% of labels are genuinely ambiguous).
+  If you score >0.93 on the public LB, you have leaked test labels, not won.
+
+  The goal is NOT for Tiger to beat 0.885 alone. It won't. The goal is a better
+  C1 SPECIALIST to slot into the ensemble as the cultural-override voter.
+
+-------------------------------------------------------------------------------
+ 7. KNOWN LIMITS OF THE TRAINING DATA (do not skip)
+-------------------------------------------------------------------------------
+  - 100% CLOSED-BOOK. Every one of the 19,996 rows has context=[NULL]. The real
+    test set is 54% GROUNDED (1,361 of 2,516 rows carry a context passage). This
+    data cannot teach the grounded band. That is intentional (C1 is the target),
+    but do not expect grounded/math to improve, and CHECK THEY DON'T REGRESS.
+  - Targets are decisive ("FINAL: 1"), with no rationale. Since we are no longer
+    time-constrained (section 4), consider distilling brief rationales from a
+    strong teacher and training on (reasoning + FINAL) instead. That is likely
+    the single biggest quality upgrade available to this dataset.
+  - Not native-verified. Expect label noise. See DATA_README.md caveats 1-3.
+  - Leak-safe: 134 rows colliding with the competition test set were removed.
+    KEEP IT THAT WAY. Never train on test rows — it is worthless for Phase-2
+    (which has zero paper samples) and risks disqualification.
+
+-------------------------------------------------------------------------------
+ 8. HEADS-UP: SOMEONE ELSE PUBLISHED THIS EXACT ADAPTER
+-------------------------------------------------------------------------------
+  ADNath/TigerLLM-9B-it-LoRA-Hallucination
+  https://huggingface.co/ADNath/TigerLLM-9B-it-LoRA-Hallucination
+  Tagged base_model:adapter:md-nishat-008/TigerLLM-9B-it — i.e. a LoRA for
+  Bengali hallucination detection on our exact base. Provenance unknown; may or
+  may not be a competitor. Worth 10 minutes to look at before spending GPU hours.
+  Do not assume it is good, and do not submit someone else's adapter blind.
+
+===============================================================================
+ CONTACT / SOURCES
+   Task + band analysis : PROGRESS.md, RESULTS.md, PLAN.md (ask Ishraq)
+   Data provenance      : finetune_data/DATA_README.md + gen_qa_perturbations.py
+   Deployment reference : kernel_llamacpp_fast/llamacpp_fast.py (llama-server -np 8)
+===============================================================================
