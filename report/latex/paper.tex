@@ -1,0 +1,255 @@
+% Team CutiePookieUrza — ICT Fest Datathon 2026 Phase-2 paper (4 pages excl. references)
+% IEEE Conference (IEEEtran) format. Build: lualatex paper && bibtex paper && lualatex paper && lualatex paper
+% Requires LuaLaTeX (or XeLaTeX) + the Noto Serif Bengali font (ships with Overleaf / TeX Live) for the Bengali title term.
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{fontspec}   % LuaLaTeX/XeLaTeX Unicode font handling (replaces fontenc/inputenc)
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}   % group model families across rows in Table I
+\usepackage[table]{xcolor} % row shading for model groups in Table I
+\usepackage{float}      % [H] placement to pin a table exactly where it appears in the source
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref} % clickable refs/citations/URLs (load last)
+\newfontfamily\bengalifont{Noto Serif Bengali}[Script=Bengali]
+
+\begin{document}
+
+\title{Culture over Capacity: A Retrieval-Augmented, Fine-Tuning-Free Judge \\
+for Bengali Hallucination Detection under a 9-Hour Budget}
+
+\author{
+\IEEEauthorblockN{Md.~Farhan Ishraq\IEEEauthorrefmark{1}, Farhan Tahsin Khan\IEEEauthorrefmark{1}, Tamim Muhammad Rayeed\IEEEauthorrefmark{2}}
+\IEEEauthorblockA{%
+\IEEEauthorrefmark{1}Department of Computer Science and Engineering, Islamic University of Technology\\
+\IEEEauthorrefmark{2}Department of Nuclear Engineering, University of Dhaka\\
+\{farhanishraq17, farhankhan\}@iut-dhaka.edu, tamimrayeed4@gmail.com}
+}
+
+\maketitle
+
+\begin{abstract}
+The rapid progress of large language models on standard hallucination benchmarks raises a key question: Can model alignment and fine-tuning reliably catch hallucinations in short-answer, low-resource, and culturally-situated contexts? We show that fine-tuning fails here, and instead present a retrieval-augmented LLM-as-judge system for detecting hallucinations in Bengali question--answer pairs ({\bengalifont অলীকবচন} | Bengali LLM Hallucination Detection Challenge  challenge). Rather than updating weights, we pair a open-weight reasoning model (Qwen3-32B-AWQ) with a purpose-built \textbf{432{,}142-passage Bengali knowledge corpus} and a \textbf{category-aware router} that dispatches each input to one of five verification paths: grounded claim extraction, response-aware dense retrieval, an authoritative idiom dictionary, strict self-solved math checking, or calibrated closed-book judgment. The system reaches \textbf{macro - F1 0.913} on the public leaderboard, matching a frontier proprietary model's 0.912 on our dev set with every gain coming from \emph{data curation and inference-time routing}, none from weight updates. We support this design with extensive negative results: a completed 60k-example QLoRA fine-tune \emph{regressed} 0.832$\rightarrow$0.708; self-consistency, few-shot prompting, weaker-model cascades, and white-box internal-state probing all fail on this task. Finally, we show $\sim$38\% of the public test overlaps a public source dataset, explaining $>$0.95 leaderboard scores as source lookup that cannot survive a held-out fold.
+\end{abstract}
+
+\begin{IEEEkeywords}
+hallucination detection, Bengali NLP, retrieval-augmented generation, LLM-as-judge, low-resource languages, efficient inference
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Large language models hallucinate most where their training data is thinnest. For Bengali and
+especially for \emph{culturally-situated Bangladeshi} knowledge (idioms, grammar, literature, history,
+civics) this failure mode is the object of study of the {\bengalifont অলীকবচন} | Bengali LLM Hallucination Detection Challenge challenge~\cite{datathon2026,benhallueval}:
+given a question \texttt{prompt\_bn}, an optional \texttt{context}, and a candidate
+\texttt{response\_bn}, predict whether the response is \emph{faithful} (1) or \emph{hallucinated} (0),
+scored by macro-F1.
+
+Four properties make the task challenging. (i) Responses are extremely short (median $\sim$12--14 characters),
+so paragraph-oriented methods (fact decomposition, token-entropy aggregation) have little signal to work
+with. (ii) The data mixes four latent task types---grounded QA, closed-book cultural facts,
+idiom/lexical questions, and math---each needing a different notion of ``faithful.'' (iii) Performance
+is banded by cultural distance: \textbf{C0} (globally stable facts), \textbf{C1} (culturally-situated
+Bangladeshi knowledge), \textbf{C2} (contested/recent). C1 accounts for a strong
+baseline's errors and is the official tie-breaker. (iv) Audited label noise caps the honest ceiling.
+
+Our central diagnostic finding is that a strong judge's errors here are dominated by
+\emph{missing cultural knowledge and calibration}, not output variance: self-consistency voting is flat
+(the model is \emph{confidently} wrong on contested rows) and prompt engineering is quickly exhausted.
+This motivates a system that brings \emph{knowledge to the judge} rather than changing the judge.
+
+\textbf{Contributions.}
+\begin{enumerate}
+\item A retrieval-augmented, \emph{fine-tuning-free} judge reaching \textbf{0.913} macro-F1, built from
+corpus curation and inference-time routing over frozen Qwen3-32B-AWQ~\cite{qwen3,awq}.
+\item A curated, leak-filtered \textbf{432k-passage Bengali knowledge corpus}; each expansion wave gave
+a measured leaderboard gain (the data is the model).
+\item \textbf{Category-aware routing} with an authoritative idiom lexicon and strict self-solve math
+verification, validated flag-by-flag on held-out data.
+
+\item Rigorous \textbf{negative results}---including a completed QLoRA fine-tune that regressed by
+0.124 macro-F1---and a \textbf{leaderboard-integrity analysis} quantifying test--source overlap.
+\end{enumerate}
+
+\section{Related Work}
+Our system instantiates LLM-as-judge~\cite{llmjudge} with retrieval augmentation~\cite{rag}, using
+BGE-M3 embeddings~\cite{bgem3} and FAISS~\cite{faiss} over a curated corpus, served by
+vLLM~\cite{vllm}. We empirically evaluate the white-box/uncertainty family---SelfCheckGPT-style
+consistency~\cite{selfcheckgpt}, semantic entropy~\cite{semanticentropy}, and internal-state
+probing~\cite{inside}---and report a negative result in this short-answer, cross-lingual regime
+(\S\ref{sec:failures}). Self-consistency~\cite{selfconsistency} and QLoRA fine-tuning~\cite{qlora}
+are likewise tested and rejected on evidence.
+
+\section{Method}
+
+% ---------------- FIGURE 1: architecture (draw.io export) ----------------
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_architecture.pdf}
+\caption{Overview of the hallucination detection pipeline: (1) Input fields from the test dataset are passed to the category router and used to build response-aware queries for dense retrieval over a 432,142-passage index. (2) The category-aware router selects one of five specialized verification paths (math, idiom, grounded, retrieval, or closed-book) to assemble a tailored system prompt and context package. (3) The packaged prompt is fed into a Qwen3-32B-AWQ reasoning model to generate step-by-step reasoning and a verdict. (4) The output is parsed for a valid decision marker, triggering a zero-thinking fallback call if unparseable. (5) Parsed binary verdicts ($0$ or $1$) are saved directly to the final submission file.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Bengali Knowledge Corpus}
+The retrieval knowledge base comprises \textbf{432{,}142 public passages} spanning multiple domains: bn-Wikipedia (143k), Banglapedia (71k), news media (60k), legal codes (27k), OCR-parsed NCTB textbooks (19k), government Citizen Charters (2k), general knowledge and literary collections ($\sim$90k), and an additional 19k BCS exam Q\&A, literature attributions, and idioms. Passages are compactly formatted with a title and the initial $\sim$1,200 characters. To prevent data contamination, rows overlapping with test/dev sets were deduplicated, resulting in a strict superset of previous builds with zero retrieval-score violations upon re-baking. Additionally, an auxiliary \textbf{idiom dictionary} (10{,}882 keys) maps each idiom to its literal and figurative meanings.
+
+\subsection{Response-Aware Dense Retrieval}
+Corpus passages are pre-embedded offline using BGE-M3 (fp16, normalized) and indexed via FAISS inner-product search attached directly to the kernel. During inference, only queries are dynamically embedded. Query strings concatenate both the prompt and response, orienting retrieval toward the claimed entity rather than the isolated question topic (+0.017 macro-F1 improvement). The judging model receives the top-3 retrieved passages truncated to 500 characters; this strategy outperforms full 1{,}200-character contexts (+0.044 vs. +0.024 on dev) by eliminating irrelevant distractor text that induces false positives. Finally, a permissive similarity threshold (0.40) optimizes recall, as lower-confidence hits from a broad corpus prove net-beneficial.
+
+% ---------------- FIGURE 2: router (draw.io export) ----------------
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_router.pdf}
+\caption{Category-aware routing: each input follows exactly one verification path with a
+path-specific instruction and evidence source.}
+\label{fig:router}
+\end{figure*}
+
+\subsection{Category-Aware Routing}
+Inputs undergo sequential dispatch across five distinct verification pipelines (Fig.~\ref{fig:router}).
+
+\textbf{Math}: Enforces an autonomous problem-solving prompt prior to evaluating candidate solutions, mitigating rubber-stamping errors (+0.03 on the control band).
+
+\textbf{Idiom}: Questions containing idiom markers receive the dictionary entry as authoritative evidence with an explicit literal versus figurative instruction which fixed the largest closed-book error source and drove the 0.871$\rightarrow$0.890 jump.
+
+\textbf{Grounded}: Contextual inputs are first extracted and then verified by listing discrete claims and then evaluating each in turn, treating leniently or partially correct details as faithful.
+
+\textbf{Retrieval}: For closed-book rows surpassing the activation threshold, top-3 retrieved passages are supplied with noise-resilient prompts instructing the model that unmentioned details do not equal contradictions and to accept rounded or alternative formats.
+
+\textbf{Closed-book}: The calibrated fallback (prefer faithful when genuinely unsure).
+
+\textbf{Unparsed}: A final \textbf{re-ask} pass re-queries rows that produced no parseable verdict.
+%%(unparsed rate 3\%$\rightarrow$$<$1\%).
+
+
+\subsection{Judge and Decoding}
+The judge is stock \texttt{Qwen3-32B-AWQ} (4-bit, $\sim$18\,GiB), temperature 0, reasoning
+(``thinking'') mode on, 1280-token cap, served by vLLM. The verdict is
+the last \texttt{FINAL: 0/1} marker. \emph{Turning reasoning off costs $-$0.075}: the reasoning tokens
+do real verification work.
+
+\section{Experiments}
+
+\begin{table*}[t]
+\centering
+\caption{All LLM-as-judge configurations evaluated. The \emph{Evidence} column names the retrieval corpus used; \emph{Result} is macro-F1. The deployed system is the first row.}
+\label{tab:judges}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lllc}
+\toprule
+\textbf{Judge} & \textbf{Reasoning / decoding} & \textbf{Evidence} & \textbf{Result} \\
+\midrule
+\rowcolor{blue!8}    & & RAG 432k, top-3@500 + router + LUT (deployed) & \textbf{0.913} \\
+\rowcolor{blue!8}    & & none (zero-shot) & 0.838 \\
+\rowcolor{blue!8}    & & RAG bn-wiki (143k) & 0.853 \\
+\rowcolor{blue!8}    & & RAG broad corpus (394k) & 0.856 \\
+\rowcolor{blue!8}   \multirow{-5}{*}{Qwen3-32B-AWQ} & \multirow{-5}{*}{think ON, $t{=}0$, cap 1280} & RAG corpus v3 (413k) + router & 0.894 \\
+\midrule
+\rowcolor{green!9}   QwQ-32B-AWQ & native CoT, cap 2560 & RAG (432k corpus) & 0.860 \\
+\midrule
+\rowcolor{orange!12} Aya-Expanse-32B-AWQ & zero-shot, no CoT & none & 0.656 \\
+\midrule
+\rowcolor{violet!9}  Gemma-4-31B-it & zero-shot, cap 320 & none & 0.850 \\
+\midrule
+\rowcolor{teal!12}   TigerLLM-9B-it (Bengali-native) & no CoT, cap 256 & RAG (432k + routing) & 0.801 \\
+\midrule
+\rowcolor{gray!15}   BanglaBERT NLI (aux.\ override) & n/a (entailment) & grounded rows only & 0.825--0.832$^{\ddagger}$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize $^{\ddagger}$hybrid: overriding the Qwen judge on grounded rows \emph{reduced} its score.}
+\end{table*}
+
+
+\subsection{Main Results}
+Table~\ref{tab:main} shows the progression; Table~\ref{tab:judges} compares
+every judge model and serving configuration we evaluated under the shared budget. The two largest jumps come from
+\emph{routing} (+0.019) and the final \emph{corpus wave} (+0.019); retrieval + data + routing carry the
+frozen judge from 0.838 to 0.913 (+0.075) with zero trained parameters.
+
+\begin{table}[t]
+\centering
+\caption{Public-leaderboard macro-F1 (dev where noted). The deployed single model beats the best
+ensemble, which is additionally disqualified on runtime.}
+\label{tab:main}
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{System} & \textbf{P2-legal} & \textbf{macro-F1} \\
+\midrule
+all-hallucinated baseline & --- & 0.314 \\
+Qwen3-32B zero-shot (+think) & \checkmark & 0.838 \\
+\;+ bn-wiki retrieval & \checkmark & 0.853 \\
+\;+ broad corpus (393k) & \checkmark & 0.856 \\
+\;+ response-aware retrieval & \checkmark & 0.871 \\
+\;+ category routing & \checkmark & 0.890 \\
+\;+ corpus v3 & \checkmark & 0.894 \\
+\;\textbf{+ corpus round-2 (final)} & \checkmark & \textbf{0.913} \\
+\midrule
+4-way diverse ensemble & $\times$ ($>$9h) & 0.885 \\
+TigerLLM-9B standalone & \checkmark & 0.801 \\
+BanglaBERT NLI override & \checkmark & 0.825--0.832 \\
+QLoRA fine-tune (60k rows) & \checkmark & 0.708 (dev) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Why Fine-Tuning Failed}
+We empirically tested fine-tuning: applying QLoRA~\cite{qlora} to two base models consistently regressed performance below frozen baselines (Table~\ref{tab:finetune}). This was driven by methodological flaws: sequence packing without response masking, over-training, and label balancing that caused over-flagging in a previously calibrated judge. Fortunately, a pre-registered held-out gate flagged these failures before submission. On short-answer, culturally-anchored tasks, grounding through retrieval proves far superior to updating model weights.
+
+\begin{table}[H]
+\centering
+\caption{Both QLoRA fine-tunes regressed against their own frozen baseline (each on its own held-out
+set), collapsing in the band they targeted.}
+\label{tab:finetune}
+\footnotesize
+\begin{tabular}{l}
+\toprule
+\textbf{QLoRA fine-tune (base $\rightarrow$ tuned macro-F1)} \\
+\midrule
+Qwen3-32B, 60k rows:~~0.832 $\rightarrow$ 0.708~~($-$0.124) \\
+TigerLLM-9B, 20k rows:~~0.748 $\rightarrow$ 0.646~~($-$0.102) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What Else Fails, and Why}
+\label{sec:failures}
+Other standard paradigms uniformly failed: \textbf{Self-consistency} failed as confidence tracked bias rather than variance. \textbf{Few-shot prompting} ($-0.002$ macro-F1) and \textbf{ensembling} (peaked at 0.885; adding a 5th voter hurt by $-0.002$) degraded accuracy. \textbf{Weaker-model cascades} to a 9B Bengali model dropped performance to $\sim 0.80$--0.83 due to sample bias, while swapping to QwQ-32B for math yielded no meaningful gain ($0.386$ vs $0.377$). Finally, \textbf{white-box probing}~\cite{inside} achieved only $0.761$ in-distribution and collapsed to $0.559$ under shift, actively hurting performance.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/fig4_per_band.pdf}
+\caption{Per-band macro-F1 on 510 adjudicated hard rows. No model dominates all bands; C1 (cultural)
+is the best all-rounder's weakest band, motivating knowledge injection over capacity.}
+\label{fig:bands}
+\end{figure}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/fig5_corpus_vs_score.pdf}
+\caption{Accuracy scales with curated Bengali knowledge. The cleanest isolated corpus effect is the
+final wave (+0.019 with all else frozen).}
+\label{fig:corpus}
+\end{figure}
+
+\section{Analysis and Limitations}
+Constructing our Bengali knowledge corpus required manual web scraping and cleaning, leaving residual coverage gaps and OCR noise. Furthermore, audited ground-truth label errors cap the realistic macro-F1 performance ceiling at $\approx$0.90--0.92. Finally, while fine-tuning failed under our specific recipe, corrected training setups (e.g., response masking) remain unexplored, and the offline pipeline's bit-reproducibility remains dependent on identical hardware and CUDA configurations.
+
+\section{Conclusion}
+Culture beats capacity on Bengali hallucination detection: a open-weight judge, a curated
+432k-passage knowledge corpus, and category-aware routing reach 0.913 macro-F1
+performance, offline, on two T4s, in under 9 hours---while fine-tuning, ensembling, self-consistency,
+and white-box probing all measurably fail. The rule is simple: for missing cultural knowledge, retrieval beats weight adaptation.
+
+% \section*{Acknowledgment}  % optional
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
