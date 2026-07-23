@@ -16,7 +16,7 @@
 | | Where |
 |---|---|
 | 📄 **Technical report** (4 pp, IEEE) | [`report/CutiePookieUrza_Technical_Report.pdf`](report/CutiePookieUrza_Technical_Report.pdf) |
-| 🎤 **Presentation** | `presentation/` — *to be added* |
+| 🎤 **Presentation** (onsite deck, 22 slides) | [`presentation/ICT_FEST_DATATHON_CUTIEPOOKIEURZA.pdf`](presentation/ICT_FEST_DATATHON_CUTIEPOOKIEURZA.pdf) |
 | 📓 **Inference notebook** (the submission) | [`notebook/inference.ipynb`](notebook/inference.ipynb) |
 | 🧪 **Training notebook** (optional; a negative result) | [`training/qlora_finetune.ipynb`](training/qlora_finetune.ipynb) |
 | 🔬 **Model journey & per-band results** | [`MODELS.md`](MODELS.md) |
@@ -136,7 +136,7 @@ README.md               this file
 MODELS.md               every model evaluated, per-band and per-voter results, the journey
 report/                 the 4-page paper (PDF) + LaTeX source + figures
 Research Papers/        every work cited in the report, as PDFs, keyed to references.bib
-presentation/           onsite slides
+presentation/           the onsite presentation deck
 notebook/
   inference.ipynb       THE submission notebook (Internet OFF)
   p2_offline.py         the same code as the validated Kaggle Script
